@@ -37,7 +37,11 @@ pub fn search_page(
             Column(gap: 0) {
                 Column(gap: 16, padding_x: 32, padding_y: 24) {
                     Text(content: tr! { "zh-Hans" => "搜索", "en" => "Search" }, style: large_title)
-                    Search(id: search_box, value: draft.query, prompt: tr! { "zh-Hans" => "歌曲、歌手、专辑", "en" => "Songs, singers, albums" }, height: 40, font_size: 15) => search.search(draft.query)
+                    if window.tv {
+                        Search(id: tv_search_box, value: draft.query, prompt: tr! { "zh-Hans" => "歌曲、歌手、专辑", "en" => "Songs, singers, albums" }, height: 66, font_size: 29) => search.search(draft.query)
+                    } else {
+                        Search(id: search_box, value: draft.query, prompt: tr! { "zh-Hans" => "歌曲、歌手、专辑", "en" => "Songs, singers, albums" }, height: 40, font_size: 15) => search.search(draft.query)
+                    }
                 }
                 if draft.query != "" && (search.searched != "" || search.searching) {
                     search_kinds(search: search)
@@ -275,7 +279,7 @@ pub fn search_home(search: search::Client) -> impl View {
                                 ForEach(items: search.hot, key: key, stagger: 0.02) |word| {
                                     Button(id: hot_word, label: word.word, variant: row) {
                                         Row(gap: 12, padding_x: 10, padding_y: 9, align: center) {
-                                            Column(width: 24, align: center) {
+                                            Column(width: if window.tv { 48 } else { 24 }, align: center) {
                                                 if word.top {
                                                     Text(content: tr! { "zh-Hans" => "{n}", "en" => "{n}"; n: word.rank }, style: headline, bold: true, color: accent)
                                                 } else {

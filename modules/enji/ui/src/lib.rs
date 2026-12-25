@@ -641,7 +641,11 @@ pub fn sign_in_card(app: enji::Client) -> impl View {
                         Stack(variant: tag) {
                             Row(gap: 6, padding_x: 12, padding_y: 7, align: center) {
                                 Stack(variant: tint) {
-                                    Label(title: tr! { "zh-Hans" => "我喜欢的音乐", "en" => "Liked Songs" }, icon: "heart.fill", display: icon, font_size: 13)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "我喜欢的音乐", "en" => "Liked Songs" }, icon: "heart.fill", display: icon, font_size: 24)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "我喜欢的音乐", "en" => "Liked Songs" }, icon: "heart.fill", display: icon, font_size: 13)
+                                    }
                                 }
                                 Text(content: tr! { "zh-Hans" => "我喜欢的音乐", "en" => "Liked Songs" }, style: subheadline)
                             }
@@ -649,7 +653,11 @@ pub fn sign_in_card(app: enji::Client) -> impl View {
                         Stack(variant: tag) {
                             Row(gap: 6, padding_x: 12, padding_y: 7, align: center) {
                                 Stack(variant: tint) {
-                                    Label(title: tr! { "zh-Hans" => "创建的歌单", "en" => "Your Playlists" }, icon: "music.note.list", display: icon, font_size: 13)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "创建的歌单", "en" => "Your Playlists" }, icon: "music.note.list", display: icon, font_size: 24)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "创建的歌单", "en" => "Your Playlists" }, icon: "music.note.list", display: icon, font_size: 13)
+                                    }
                                 }
                                 Text(content: tr! { "zh-Hans" => "创建的歌单", "en" => "Your Playlists" }, style: subheadline)
                             }
@@ -657,7 +665,11 @@ pub fn sign_in_card(app: enji::Client) -> impl View {
                         Stack(variant: tag) {
                             Row(gap: 6, padding_x: 12, padding_y: 7, align: center) {
                                 Stack(variant: tint) {
-                                    Label(title: tr! { "zh-Hans" => "收藏的歌单", "en" => "Saved Playlists" }, icon: "star.fill", display: icon, font_size: 13)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "收藏的歌单", "en" => "Saved Playlists" }, icon: "star.fill", display: icon, font_size: 24)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "收藏的歌单", "en" => "Saved Playlists" }, icon: "star.fill", display: icon, font_size: 13)
+                                    }
                                 }
                                 Text(content: tr! { "zh-Hans" => "收藏的歌单", "en" => "Saved Playlists" }, style: subheadline)
                             }
@@ -1153,7 +1165,7 @@ pub fn back_row(app: enji::Client) -> impl View {
             }
         } else if window.tv {
             Row(padding_x: 4) {
-                IconButton(id: tv_back, icon: "chevron.left", font_size: 17, prominence: plain, label: tr! { "zh-Hans" => "返回", "en" => "Back" }) => app.back()
+                IconButton(id: tv_back, icon: "chevron.left", font_size: 30, prominence: plain, label: tr! { "zh-Hans" => "返回", "en" => "Back" }) => app.back()
                 Spacer
             }
         } else {
@@ -1226,7 +1238,11 @@ pub fn account_year(year: enji::ListenYear, opens: bool) -> impl View {
                 Text(content: tr! { "zh-Hans" => "{n} 小时", "en" => "{n} h"; n: year.hours }, style: caption, emphasis: secondary, lines: 1)
                 if opens {
                     Stack(variant: quiet) {
-                        Label(title: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "chevron.right", display: icon, font_size: 13)
+                        if window.tv {
+                            Label(title: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "chevron.right", display: icon, font_size: 24)
+                        } else {
+                            Label(title: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "chevron.right", display: icon, font_size: 13)
+                        }
                     }
                 }
             }
@@ -1492,7 +1508,11 @@ pub fn account_page(app: enji::Client, active: bool, #[session] draft: MainDraft
                                             Text(content: acc.nickname, style: subheadline, bold: true, lines: 1)
                                             Spacer
                                             Stack(variant: tint) {
-                                                Label(title: tr! { "zh-Hans" => "当前账号", "en" => "Current Account" }, icon: "checkmark", display: icon, font_size: 14)
+                                                if window.tv {
+                                                    Label(title: tr! { "zh-Hans" => "当前账号", "en" => "Current Account" }, icon: "checkmark", display: icon, font_size: 26)
+                                                } else {
+                                                    Label(title: tr! { "zh-Hans" => "当前账号", "en" => "Current Account" }, icon: "checkmark", display: icon, font_size: 14)
+                                                }
                                             }
                                         }
                                     } else {
@@ -1512,7 +1532,11 @@ pub fn account_page(app: enji::Client, active: bool, #[session] draft: MainDraft
                                 Button(id: add_account, label: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, variant: row, width: fill) {
                                     Row(gap: 10, padding_x: 16, padding_y: 12, align: center) {
                                         Stack(variant: tint) {
-                                            Label(title: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, icon: "plus", display: icon, font_size: 15)
+                                            if window.tv {
+                                                Label(title: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, icon: "plus", display: icon, font_size: 28)
+                                            } else {
+                                                Label(title: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, icon: "plus", display: icon, font_size: 15)
+                                            }
                                         }
                                         Text(content: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, color: accent)
                                         Spacer
@@ -2090,13 +2114,13 @@ pub fn playlist_owner(app: enji::Client) -> impl View {
             if app.opened_owner_id > 0 {
                 Button(id: open_playlist_owner, label: app.opened_owner, variant: bare, cursor: pointer) {
                     Row(gap: 8, align: center) {
-                        Image(source: app.opened_owner_avatar, width: 22, height: 22, fit: cover, corner: 11)
+                        Image(source: app.opened_owner_avatar, width: if window.tv { 40 } else { 22 }, height: if window.tv { 40 } else { 22 }, fit: cover, corner: if window.tv { 20 } else { 11 })
                         Text(content: app.opened_owner, style: subheadline, lines: 1)
                     }
                 } => app.open_user(app.opened_owner_id)
             } else {
                 Row(gap: 8, align: center) {
-                    Image(source: app.opened_owner_avatar, width: 22, height: 22, fit: cover, corner: 11)
+                    Image(source: app.opened_owner_avatar, width: if window.tv { 40 } else { 22 }, height: if window.tv { 40 } else { 22 }, fit: cover, corner: if window.tv { 20 } else { 11 })
                     Text(content: app.opened_owner, style: subheadline, lines: 1)
                 }
             }
@@ -2602,10 +2626,14 @@ pub fn song_line(app: enji::Client, song: enji::Song, full: bool, marked: bool) 
     ui! {
         Row(gap: if window.watch { 8 } else { 14 }, padding_x: if window.watch { 6 } else { 12 }, padding_y: if window.watch { 5 } else { 7 }, align: center) {
             if full && !window.compact && !window.watch {
-                Column(width: 28, align: center) {
+                Column(width: if window.tv { 60 } else { 28 }, align: center) {
                     if song.id == app.current_id {
                         Stack(variant: tint) {
-                            Label(title: tr! { "zh-Hans" => "正在播放", "en" => "Playing" }, icon: "speaker.wave.2", display: icon, font_size: 13)
+                            if window.tv {
+                                Label(title: tr! { "zh-Hans" => "正在播放", "en" => "Playing" }, icon: "speaker.wave.2", display: icon, font_size: 24)
+                            } else {
+                                Label(title: tr! { "zh-Hans" => "正在播放", "en" => "Playing" }, icon: "speaker.wave.2", display: icon, font_size: 13)
+                            }
                         }
                     } else {
                         Text(content: tr! { "zh-Hans" => "{n}", "en" => "{n}"; n: song.rank }, style: callout, emphasis: tertiary)
@@ -2625,9 +2653,19 @@ pub fn song_line(app: enji::Client, song: enji::Song, full: bool, marked: bool) 
                     Text(content: song.name, lines: 1, font_family: app.track_font)
                 }
                 Row(gap: 4, align: center) {
-                    if song.downloaded {
+                    // The TV's sizes are branches of their own: with an `if` inside the
+                    // badge, Bern would draw its dot in every row that is still loading.
+                    if song.downloaded && window.tv {
+                        Stack(variant: quiet) {
+                            Label(title: tr! { "zh-Hans" => "已下载", "en" => "Downloaded" }, icon: "arrow.down.circle", display: icon, font_size: 22)
+                        }
+                    } else if song.downloaded {
                         Stack(variant: quiet) {
                             Label(title: tr! { "zh-Hans" => "已下载", "en" => "Downloaded" }, icon: "arrow.down.circle", display: icon, font_size: 11)
+                        }
+                    } else if marked && song.file != "" && window.tv {
+                        Stack(variant: quiet) {
+                            Label(title: tr! { "zh-Hans" => "本地", "en" => "On This Device" }, icon: "folder", display: icon, font_size: 22)
                         }
                     } else if marked && song.file != "" {
                         Stack(variant: quiet) {
@@ -2669,7 +2707,7 @@ pub fn song_header(app: enji::Client) -> impl View {
         if !window.compact && !window.watch {
             Column(gap: 6, padding_y: 6) {
                 Row(gap: 14, padding_x: 12, align: center) {
-                    Column(width: 28, align: center) {
+                    Column(width: if window.tv { 60 } else { 28 }, align: center) {
                         Text(content: tr! { "zh-Hans" => "#", "en" => "#" }, style: caption, emphasis: tertiary)
                     }
                     Text(content: tr! { "zh-Hans" => "标题", "en" => "Title" }, style: caption, emphasis: tertiary)
@@ -3495,7 +3533,11 @@ pub fn sleep_timer_popover(
                         Spacer
                         if app.sleep_timer_active && !app.sleep_timer_end_of_track && app.sleep_timer_minutes == 15 {
                             Stack(variant: tint) {
-                                Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 24)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                }
                             }
                         }
                     }
@@ -3506,7 +3548,11 @@ pub fn sleep_timer_popover(
                         Spacer
                         if app.sleep_timer_active && !app.sleep_timer_end_of_track && app.sleep_timer_minutes == 30 {
                             Stack(variant: tint) {
-                                Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 24)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                }
                             }
                         }
                     }
@@ -3517,7 +3563,11 @@ pub fn sleep_timer_popover(
                         Spacer
                         if app.sleep_timer_active && !app.sleep_timer_end_of_track && app.sleep_timer_minutes == 45 {
                             Stack(variant: tint) {
-                                Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 24)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                }
                             }
                         }
                     }
@@ -3528,7 +3578,11 @@ pub fn sleep_timer_popover(
                         Spacer
                         if app.sleep_timer_active && !app.sleep_timer_end_of_track && app.sleep_timer_minutes == 60 {
                             Stack(variant: tint) {
-                                Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 24)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                }
                             }
                         }
                     }
@@ -3539,7 +3593,11 @@ pub fn sleep_timer_popover(
                         Spacer
                         if app.sleep_timer_active && app.sleep_timer_end_of_track {
                             Stack(variant: tint) {
-                                Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 24)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "已选中", "en" => "Selected" }, icon: "checkmark", display: icon, font_size: 13)
+                                }
                             }
                         }
                     }
@@ -4516,7 +4574,11 @@ pub fn match_dialog(app: enji::Client, song: enji::Song, #[session] draft: MainD
                                                 }
                                             }
                                             Spacer
-                                            if found.id == song.id {
+                                            if found.id == song.id && window.tv {
+                                                Stack(variant: tint) {
+                                                    Label(title: tr! { "zh-Hans" => "当前匹配", "en" => "Current match" }, icon: "checkmark", display: icon, font_size: 26)
+                                                }
+                                            } else if found.id == song.id {
                                                 Stack(variant: tint) {
                                                     Label(title: tr! { "zh-Hans" => "当前匹配", "en" => "Current match" }, icon: "checkmark", display: icon, font_size: 14)
                                                 }
@@ -5100,9 +5162,13 @@ pub fn loudness_settings(app: enji::Client) -> impl View {
         } else {
             Column(gap: 0) {
                 Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                    Column(width: 22, align: center) {
+                    Column(width: if window.tv { 44 } else { 22 }, align: center) {
                         Stack(variant: quiet) {
-                            Label(title: tr! { "zh-Hans" => "响度归一化", "en" => "Loudness Normalization" }, icon: "waveform", display: icon, font_size: 15)
+                            if window.tv {
+                                Label(title: tr! { "zh-Hans" => "响度归一化", "en" => "Loudness Normalization" }, icon: "waveform", display: icon, font_size: 28)
+                            } else {
+                                Label(title: tr! { "zh-Hans" => "响度归一化", "en" => "Loudness Normalization" }, icon: "waveform", display: icon, font_size: 15)
+                            }
                         }
                     }
                     Text(content: tr! { "zh-Hans" => "响度归一化", "en" => "Loudness Normalization" })
@@ -5472,7 +5538,7 @@ pub fn settings_page(app: enji::Client, #[session] draft: MainDraft) -> impl Vie
 pub fn settings_identity(app: enji::Client) -> impl View {
     ui! {
         Column(gap: 0) {
-            Row(gap: 14, padding: 16, align: center) {
+            Row(gap: 14, padding_x: if window.tv { 40 } else { 16 }, padding_y: 16, align: center) {
                 Image(source: "assets/mark.png", width: 42, height: 42, label: tr! { "zh-Hans" => "Enji Music", "en" => "Enji Music" })
                 Column(gap: 3, align: leading) {
                     Text(content: tr! { "zh-Hans" => "Enji Music", "en" => "Enji Music" }, style: headline)
@@ -5491,16 +5557,20 @@ pub fn settings_identity(app: enji::Client) -> impl View {
             }
             Column(padding_x: 16) { Divider }
             if app.update_checking {
-                Row(gap: 12, padding_x: 16, padding_y: 12, align: center) {
+                Row(gap: 12, padding_x: if window.tv { 40 } else { 16 }, padding_y: 12, align: center) {
                     Progress(label: tr! { "zh-Hans" => "正在检查更新…", "en" => "Checking for Updates…" })
                     Spacer
                 }
             } else {
                 Button(id: check_update, label: tr! { "zh-Hans" => "检查更新", "en" => "Check for Updates" }, variant: row, width: fill) {
-                    Row(gap: 12, padding_x: 16, padding_y: 12, align: center) {
-                        Column(width: 22, align: center) {
+                    Row(gap: 12, padding_x: if window.tv { 40 } else { 16 }, padding_y: 12, align: center) {
+                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                             Stack(variant: quiet) {
-                                Label(title: tr! { "zh-Hans" => "检查更新", "en" => "Check for Updates" }, icon: "arrow.clockwise", display: icon, font_size: 15)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "检查更新", "en" => "Check for Updates" }, icon: "arrow.clockwise", display: icon, font_size: 28)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "检查更新", "en" => "Check for Updates" }, icon: "arrow.clockwise", display: icon, font_size: 15)
+                                }
                             }
                         }
                         Text(content: tr! { "zh-Hans" => "检查更新", "en" => "Check for Updates" })
@@ -5511,16 +5581,24 @@ pub fn settings_identity(app: enji::Client) -> impl View {
             if app.github_link_supported && !window.watch {
                 Column(padding_x: 16) { Divider }
                 Button(id: open_github_repo, label: tr! { "zh-Hans" => "GitHub", "en" => "GitHub" }, variant: row, width: fill) {
-                    Row(gap: 12, padding_x: 16, padding_y: 12, align: center) {
-                        Column(width: 22, align: center) {
+                    Row(gap: 12, padding_x: if window.tv { 40 } else { 16 }, padding_y: 12, align: center) {
+                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                             Stack(variant: quiet) {
-                                Label(title: tr! { "zh-Hans" => "GitHub", "en" => "GitHub" }, icon: "globe", display: icon, font_size: 15)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "GitHub", "en" => "GitHub" }, icon: "globe", display: icon, font_size: 28)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "GitHub", "en" => "GitHub" }, icon: "globe", display: icon, font_size: 15)
+                                }
                             }
                         }
                         Text(content: tr! { "zh-Hans" => "GitHub", "en" => "GitHub" })
                         Spacer
                         Stack(variant: quiet) {
-                            Label(title: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "arrow.up.right.square", display: icon, font_size: 13)
+                            if window.tv {
+                                Label(title: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "arrow.up.right.square", display: icon, font_size: 24)
+                            } else {
+                                Label(title: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "arrow.up.right.square", display: icon, font_size: 13)
+                            }
                         }
                     }
                 } => app.open_github_repo()
@@ -5528,16 +5606,24 @@ pub fn settings_identity(app: enji::Client) -> impl View {
             if app.external_ai_available && !window.watch {
                 Column(padding_x: 16) { Divider }
                 Button(id: copy_external_ai_prompt, label: tr! { "zh-Hans" => "对接外部 AI", "en" => "External AI" }, variant: row, width: fill) {
-                    Row(gap: 12, padding_x: 16, padding_y: 12, align: center) {
-                        Column(width: 22, align: center) {
+                    Row(gap: 12, padding_x: if window.tv { 40 } else { 16 }, padding_y: 12, align: center) {
+                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                             Stack(variant: quiet) {
-                                Label(title: tr! { "zh-Hans" => "对接外部 AI", "en" => "External AI" }, icon: "sparkles", display: icon, font_size: 15)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "对接外部 AI", "en" => "External AI" }, icon: "sparkles", display: icon, font_size: 28)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "对接外部 AI", "en" => "External AI" }, icon: "sparkles", display: icon, font_size: 15)
+                                }
                             }
                         }
                         Text(content: tr! { "zh-Hans" => "对接外部 AI", "en" => "External AI" })
                         Spacer
                         Stack(variant: quiet) {
-                            Label(title: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", display: icon, font_size: 13)
+                            if window.tv {
+                                Label(title: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", display: icon, font_size: 24)
+                            } else {
+                                Label(title: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", display: icon, font_size: 13)
+                            }
                         }
                     }
                 } => app.copy_external_ai_prompt()
@@ -5551,7 +5637,7 @@ pub fn settings_account_entry(app: enji::Client) -> impl View {
     ui! {
         if app.login == Login::In {
             Button(id: open_account, label: tr! { "zh-Hans" => "个人资料：{name}", "en" => "Profile: {name}"; name: app.nickname }, variant: row, width: fill) {
-                Row(gap: 14, padding: 16, align: center) {
+                Row(gap: 14, padding_x: if window.tv { 40 } else { 16 }, padding_y: 16, align: center) {
                     Image(source: app.avatar, width: 52, height: 52, fit: cover, corner: 26)
                     Column(gap: 2, align: leading) {
                         Text(content: app.nickname, style: title3, bold: true, lines: 1)
@@ -5559,7 +5645,11 @@ pub fn settings_account_entry(app: enji::Client) -> impl View {
                     }
                     Spacer
                     Stack(variant: quiet) {
-                        Label(title: tr! { "zh-Hans" => "个人资料", "en" => "Profile" }, icon: "chevron.right", display: icon, font_size: 13)
+                        if window.tv {
+                            Label(title: tr! { "zh-Hans" => "个人资料", "en" => "Profile" }, icon: "chevron.right", display: icon, font_size: 24)
+                        } else {
+                            Label(title: tr! { "zh-Hans" => "个人资料", "en" => "Profile" }, icon: "chevron.right", display: icon, font_size: 13)
+                        }
                     }
                 }
             } => app.open_account()
@@ -5794,9 +5884,13 @@ pub fn optional_settings(app: enji::Client) -> impl View {
                 Stack(variant: card) {
                     Column(gap: 0) {
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "网易云音乐", "en" => "NetEase Cloud Music" }, icon: "music.note.list", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "网易云音乐", "en" => "NetEase Cloud Music" }, icon: "music.note.list", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "网易云音乐", "en" => "NetEase Cloud Music" }, icon: "music.note.list", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "网易云音乐", "en" => "NetEase Cloud Music" })
@@ -5806,9 +5900,13 @@ pub fn optional_settings(app: enji::Client) -> impl View {
                         if app.netease {
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "心动模式", "en" => "Heart Mode" }, icon: "heart", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "心动模式", "en" => "Heart Mode" }, icon: "heart", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "心动模式", "en" => "Heart Mode" }, icon: "heart", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "心动模式", "en" => "Heart Mode" })
@@ -5817,9 +5915,13 @@ pub fn optional_settings(app: enji::Client) -> impl View {
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "一起听", "en" => "Listen Together" }, icon: "headphones", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "一起听", "en" => "Listen Together" }, icon: "headphones", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "一起听", "en" => "Listen Together" }, icon: "headphones", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "一起听", "en" => "Listen Together" })
@@ -5829,7 +5931,7 @@ pub fn optional_settings(app: enji::Client) -> impl View {
                             if !window.tv {
                                 Column(padding_x: 16) { Divider }
                                 Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                    Column(width: 22, align: center) {
+                                    Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                         Stack(variant: quiet) {
                                             Label(title: tr! { "zh-Hans" => "年度听歌报告", "en" => "Annual Report" }, icon: "calendar", display: icon, font_size: 15)
                                         }
@@ -5841,9 +5943,13 @@ pub fn optional_settings(app: enji::Client) -> impl View {
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "评论区", "en" => "Comments" }, icon: "text.bubble", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "评论区", "en" => "Comments" }, icon: "text.bubble", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "评论区", "en" => "Comments" }, icon: "text.bubble", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "评论区", "en" => "Comments" })
@@ -5852,9 +5958,13 @@ pub fn optional_settings(app: enji::Client) -> impl View {
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "歌曲介绍", "en" => "Song Information" }, icon: "info.circle", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "歌曲介绍", "en" => "Song Information" }, icon: "info.circle", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "歌曲介绍", "en" => "Song Information" }, icon: "info.circle", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "歌曲介绍", "en" => "Song Information" })
@@ -5867,9 +5977,13 @@ pub fn optional_settings(app: enji::Client) -> impl View {
                 }
                 Stack(variant: card) {
                     Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                        Column(width: 22, align: center) {
+                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                             Stack(variant: quiet) {
-                                Label(title: tr! { "zh-Hans" => "显示 Bern 框架署名", "en" => "Show Bern Credit" }, icon: "sparkles", display: icon, font_size: 15)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "显示 Bern 框架署名", "en" => "Show Bern Credit" }, icon: "sparkles", display: icon, font_size: 28)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "显示 Bern 框架署名", "en" => "Show Bern Credit" }, icon: "sparkles", display: icon, font_size: 15)
+                                }
                             }
                         }
                         Text(content: tr! { "zh-Hans" => "显示 Bern 框架署名", "en" => "Show Bern Credit" })
@@ -5892,9 +6006,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                 Stack(variant: card) {
                     Column(gap: 0) {
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "音质", "en" => "Quality" }, icon: "waveform", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "音质", "en" => "Quality" }, icon: "waveform", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "音质", "en" => "Quality" }, icon: "waveform", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "音质", "en" => "Quality" })
@@ -5903,9 +6021,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "定时关闭", "en" => "Sleep Timer" }, icon: "moon", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "定时关闭", "en" => "Sleep Timer" }, icon: "moon", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "定时关闭", "en" => "Sleep Timer" }, icon: "moon", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "定时关闭", "en" => "Sleep Timer" })
@@ -5935,9 +6057,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "编码与比特率", "en" => "Codec and Bitrate" }, icon: "info.circle", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "编码与比特率", "en" => "Codec and Bitrate" }, icon: "info.circle", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "编码与比特率", "en" => "Codec and Bitrate" }, icon: "info.circle", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "编码与比特率", "en" => "Codec and Bitrate" })
@@ -5946,9 +6072,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "播放次数", "en" => "Play Counts" }, icon: "chart.bar", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "播放次数", "en" => "Play Counts" }, icon: "chart.bar", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "播放次数", "en" => "Play Counts" }, icon: "chart.bar", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "播放次数", "en" => "Play Counts" })
@@ -5965,9 +6095,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                         Stack(variant: card) {
                             Column(gap: 0) {
                                 Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                    Column(width: 22, align: center) {
+                                    Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                         Stack(variant: quiet) {
-                                            Label(title: tr! { "zh-Hans" => "USB 独占输出", "en" => "USB Exclusive Output" }, icon: "hifispeaker", display: icon, font_size: 15)
+                                            if window.tv {
+                                                Label(title: tr! { "zh-Hans" => "USB 独占输出", "en" => "USB Exclusive Output" }, icon: "hifispeaker", display: icon, font_size: 28)
+                                            } else {
+                                                Label(title: tr! { "zh-Hans" => "USB 独占输出", "en" => "USB Exclusive Output" }, icon: "hifispeaker", display: icon, font_size: 15)
+                                            }
                                         }
                                     }
                                     Text(content: tr! { "zh-Hans" => "USB 独占输出", "en" => "USB Exclusive Output" })
@@ -5996,9 +6130,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                     Stack(variant: card) {
                         Column(gap: 0) {
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "同步听歌记录", "en" => "Sync Listening" }, icon: "clock.arrow.circlepath", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "同步听歌记录", "en" => "Sync Listening" }, icon: "clock.arrow.circlepath", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "同步听歌记录", "en" => "Sync Listening" }, icon: "clock.arrow.circlepath", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "同步听歌记录", "en" => "Sync Listening" })
@@ -6007,9 +6145,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "启动时打开私人漫游", "en" => "Start with Roaming" }, icon: "dot.radiowaves.left.and.right", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "启动时打开私人漫游", "en" => "Start with Roaming" }, icon: "dot.radiowaves.left.and.right", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "启动时打开私人漫游", "en" => "Start with Roaming" }, icon: "dot.radiowaves.left.and.right", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "启动时打开私人漫游", "en" => "Start with Roaming" })
@@ -6018,9 +6160,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "海外 IP 播放", "en" => "Overseas IP Playback" }, icon: "globe", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "海外 IP 播放", "en" => "Overseas IP Playback" }, icon: "globe", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "海外 IP 播放", "en" => "Overseas IP Playback" }, icon: "globe", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "海外 IP 播放", "en" => "Overseas IP Playback" })
@@ -6030,9 +6176,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                             if app.real_ip_enabled {
                                 Column(padding_x: 16) { Divider }
                                 Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                    Column(width: 22, align: center) {
+                                    Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                         Stack(variant: quiet) {
-                                            Label(title: tr! { "zh-Hans" => "国内 IP", "en" => "China IP" }, icon: "server.rack", display: icon, font_size: 15)
+                                            if window.tv {
+                                                Label(title: tr! { "zh-Hans" => "国内 IP", "en" => "China IP" }, icon: "server.rack", display: icon, font_size: 28)
+                                            } else {
+                                                Label(title: tr! { "zh-Hans" => "国内 IP", "en" => "China IP" }, icon: "server.rack", display: icon, font_size: 15)
+                                            }
                                         }
                                     }
                                     Text(content: tr! { "zh-Hans" => "国内 IP", "en" => "China IP" })
@@ -6049,9 +6199,13 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                 if app.desktop {
                     Stack(variant: card) {
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "关闭窗口时", "en" => "When the Window Closes" }, icon: "xmark.circle", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "关闭窗口时", "en" => "When the Window Closes" }, icon: "xmark.circle", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "关闭窗口时", "en" => "When the Window Closes" }, icon: "xmark.circle", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "关闭窗口时", "en" => "When the Window Closes" })
@@ -6140,7 +6294,7 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                     Column(gap: 0) {
                         if !window.tv && !window.watch {
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
                                         Label(title: tr! { "zh-Hans" => "歌词字号", "en" => "Lyric Size" }, icon: "textformat.size", display: icon, font_size: 15)
                                     }
@@ -6155,7 +6309,7 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
                                         Label(title: tr! { "zh-Hans" => "歌词对齐", "en" => "Lyric Alignment" }, icon: "textformat", display: icon, font_size: 15)
                                     }
@@ -6167,9 +6321,13 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                             Column(padding_x: 16) { Divider }
                         }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "歌词翻译", "en" => "Lyric Translations" }, icon: "globe", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "歌词翻译", "en" => "Lyric Translations" }, icon: "globe", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "歌词翻译", "en" => "Lyric Translations" }, icon: "globe", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "歌词翻译", "en" => "Lyric Translations" })
@@ -6178,9 +6336,13 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "假名注音", "en" => "Furigana" }, icon: "character.phonetic", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "假名注音", "en" => "Furigana" }, icon: "character.phonetic", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "假名注音", "en" => "Furigana" }, icon: "character.phonetic", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "假名注音", "en" => "Furigana" })
@@ -6190,7 +6352,7 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                         if app.phone && !window.tv {
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
                                         Label(title: tr! { "zh-Hans" => "封面下的歌词", "en" => "Lyrics Under the Cover" }, icon: "quote.bubble", display: icon, font_size: 15)
                                     }
@@ -6206,9 +6368,13 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                     Stack(variant: card) {
                         Column(gap: 0) {
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "在线歌词与封面", "en" => "Online Lyrics and Covers" }, icon: "quote.bubble", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "在线歌词与封面", "en" => "Online Lyrics and Covers" }, icon: "quote.bubble", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "在线歌词与封面", "en" => "Online Lyrics and Covers" }, icon: "quote.bubble", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "在线歌词与封面", "en" => "Online Lyrics and Covers" })
@@ -6217,9 +6383,13 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "逐字歌词", "en" => "Word-by-Word Lyrics" }, icon: "text.bubble", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "逐字歌词", "en" => "Word-by-Word Lyrics" }, icon: "text.bubble", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "逐字歌词", "en" => "Word-by-Word Lyrics" }, icon: "text.bubble", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "逐字歌词", "en" => "Word-by-Word Lyrics" })
@@ -6232,9 +6402,13 @@ pub fn lyrics_settings(app: enji::Client) -> impl View {
                 if app.windows {
                     Stack(variant: card) {
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "音响歌词", "en" => "Speaker Lyrics" }, icon: "speaker.wave.2", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "音响歌词", "en" => "Speaker Lyrics" }, icon: "speaker.wave.2", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "音响歌词", "en" => "Speaker Lyrics" }, icon: "speaker.wave.2", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "音响歌词", "en" => "Speaker Lyrics" })
@@ -6257,9 +6431,13 @@ pub fn appearance_settings(app: enji::Client) -> impl View {
                 Stack(variant: card) {
                     Column(gap: 0) {
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "外观", "en" => "Appearance" }, icon: "paintpalette", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "外观", "en" => "Appearance" }, icon: "paintpalette", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "外观", "en" => "Appearance" }, icon: "paintpalette", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "外观", "en" => "Appearance" })
@@ -6268,9 +6446,13 @@ pub fn appearance_settings(app: enji::Client) -> impl View {
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "封面背景", "en" => "Cover Backdrop" }, icon: "photo", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "封面背景", "en" => "Cover Backdrop" }, icon: "photo", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "封面背景", "en" => "Cover Backdrop" }, icon: "photo", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "封面背景", "en" => "Cover Backdrop" })
@@ -6279,9 +6461,13 @@ pub fn appearance_settings(app: enji::Client) -> impl View {
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "封面光效", "en" => "Cover Glow" }, icon: "sparkles", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "封面光效", "en" => "Cover Glow" }, icon: "sparkles", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "封面光效", "en" => "Cover Glow" }, icon: "sparkles", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "封面光效", "en" => "Cover Glow" })
@@ -6290,9 +6476,13 @@ pub fn appearance_settings(app: enji::Client) -> impl View {
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "低性能模式", "en" => "Low performance mode" }, icon: "speedometer", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "低性能模式", "en" => "Low performance mode" }, icon: "speedometer", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "低性能模式", "en" => "Low performance mode" }, icon: "speedometer", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "低性能模式", "en" => "Low performance mode" })
@@ -6301,9 +6491,13 @@ pub fn appearance_settings(app: enji::Client) -> impl View {
                         }
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "语言", "en" => "Language" }, icon: "globe", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "语言", "en" => "Language" }, icon: "globe", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "语言", "en" => "Language" }, icon: "globe", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "语言", "en" => "Language" })
@@ -6445,9 +6639,13 @@ pub fn web_ui_settings(app: enji::Client, #[session] draft: MainDraft) -> impl V
                     Stack(variant: card) {
                         Column(gap: 0) {
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" }, icon: "globe", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" }, icon: "globe", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" }, icon: "globe", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" })
@@ -6456,9 +6654,13 @@ pub fn web_ui_settings(app: enji::Client, #[session] draft: MainDraft) -> impl V
                             }
                             Column(padding_x: 16) { Divider }
                             Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                Column(width: 22, align: center) {
+                                Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                     Stack(variant: quiet) {
-                                        Label(title: tr! { "zh-Hans" => "端口", "en" => "Port" }, icon: "server.rack", display: icon, font_size: 15)
+                                        if window.tv {
+                                            Label(title: tr! { "zh-Hans" => "端口", "en" => "Port" }, icon: "server.rack", display: icon, font_size: 28)
+                                        } else {
+                                            Label(title: tr! { "zh-Hans" => "端口", "en" => "Port" }, icon: "server.rack", display: icon, font_size: 15)
+                                        }
                                     }
                                 }
                                 Text(content: tr! { "zh-Hans" => "端口", "en" => "Port" })
@@ -6479,9 +6681,13 @@ pub fn web_ui_settings(app: enji::Client, #[session] draft: MainDraft) -> impl V
                                     }
                                 } else if app.web_ui_running {
                                     Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                        Column(width: 22, align: center) {
+                                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                             Stack(variant: quiet) {
-                                                Label(title: tr! { "zh-Hans" => "本机", "en" => "Local" }, icon: "house", display: icon, font_size: 15)
+                                                if window.tv {
+                                                    Label(title: tr! { "zh-Hans" => "本机", "en" => "Local" }, icon: "house", display: icon, font_size: 28)
+                                                } else {
+                                                    Label(title: tr! { "zh-Hans" => "本机", "en" => "Local" }, icon: "house", display: icon, font_size: 15)
+                                                }
                                             }
                                         }
                                         Column(gap: 2, align: leading) {
@@ -6497,9 +6703,13 @@ pub fn web_ui_settings(app: enji::Client, #[session] draft: MainDraft) -> impl V
                                     if app.web_ui_lan_url != "" {
                                         Column(padding_x: 16) { Divider }
                                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                                            Column(width: 22, align: center) {
+                                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                                 Stack(variant: quiet) {
-                                                    Label(title: tr! { "zh-Hans" => "局域网", "en" => "LAN" }, icon: "wifi", display: icon, font_size: 15)
+                                                    if window.tv {
+                                                        Label(title: tr! { "zh-Hans" => "局域网", "en" => "LAN" }, icon: "wifi", display: icon, font_size: 28)
+                                                    } else {
+                                                        Label(title: tr! { "zh-Hans" => "局域网", "en" => "LAN" }, icon: "wifi", display: icon, font_size: 15)
+                                                    }
                                                 }
                                             }
                                             Column(gap: 2, align: leading) {

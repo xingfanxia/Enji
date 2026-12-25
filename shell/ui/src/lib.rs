@@ -701,9 +701,13 @@ pub fn module_switches(app: enji::Client, shell: shell::Client) -> impl View {
                 if build.modules.recommend && app.netease {
                     Column(padding_x: 16) { Divider }
                     Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                        Column(width: 22, align: center) {
+                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                             Stack(variant: quiet) {
-                                Label(title: tr! { "zh-Hans" => "推荐", "en" => "For You" }, icon: "sparkles", display: icon, font_size: 15)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "推荐", "en" => "For You" }, icon: "sparkles", display: icon, font_size: 28)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "推荐", "en" => "For You" }, icon: "sparkles", display: icon, font_size: 15)
+                                }
                             }
                         }
                         Text(content: tr! { "zh-Hans" => "推荐", "en" => "For You" })
@@ -714,9 +718,13 @@ pub fn module_switches(app: enji::Client, shell: shell::Client) -> impl View {
                 if build.modules.charts && app.netease {
                     Column(padding_x: 16) { Divider }
                     Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                        Column(width: 22, align: center) {
+                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                             Stack(variant: quiet) {
-                                Label(title: tr! { "zh-Hans" => "排行榜", "en" => "Charts" }, icon: "chart.bar", display: icon, font_size: 15)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "排行榜", "en" => "Charts" }, icon: "chart.bar", display: icon, font_size: 28)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "排行榜", "en" => "Charts" }, icon: "chart.bar", display: icon, font_size: 15)
+                                }
                             }
                         }
                         Text(content: tr! { "zh-Hans" => "排行榜", "en" => "Charts" })
@@ -727,9 +735,13 @@ pub fn module_switches(app: enji::Client, shell: shell::Client) -> impl View {
                 if build.modules.search {
                     Column(padding_x: 16) { Divider }
                     Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                        Column(width: 22, align: center) {
+                        Column(width: if window.tv { 44 } else { 22 }, align: center) {
                             Stack(variant: quiet) {
-                                Label(title: tr! { "zh-Hans" => "搜索", "en" => "Search" }, icon: "magnifyingglass", display: icon, font_size: 15)
+                                if window.tv {
+                                    Label(title: tr! { "zh-Hans" => "搜索", "en" => "Search" }, icon: "magnifyingglass", display: icon, font_size: 28)
+                                } else {
+                                    Label(title: tr! { "zh-Hans" => "搜索", "en" => "Search" }, icon: "magnifyingglass", display: icon, font_size: 15)
+                                }
                             }
                         }
                         Text(content: tr! { "zh-Hans" => "搜索", "en" => "Search" })
@@ -739,9 +751,13 @@ pub fn module_switches(app: enji::Client, shell: shell::Client) -> impl View {
                     if shell.modules.search && app.netease {
                         Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: 22, align: center) {
+                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {
-                                    Label(title: tr! { "zh-Hans" => "热搜榜", "en" => "Trending" }, icon: "list.bullet", display: icon, font_size: 15)
+                                    if window.tv {
+                                        Label(title: tr! { "zh-Hans" => "热搜榜", "en" => "Trending" }, icon: "list.bullet", display: icon, font_size: 28)
+                                    } else {
+                                        Label(title: tr! { "zh-Hans" => "热搜榜", "en" => "Trending" }, icon: "list.bullet", display: icon, font_size: 15)
+                                    }
                                 }
                             }
                             Text(content: tr! { "zh-Hans" => "热搜榜", "en" => "Trending" })
