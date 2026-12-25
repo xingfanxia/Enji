@@ -663,7 +663,20 @@ pub fn sign_in_card(app: enji::Client) -> impl View {
                             }
                         }
                     }
-                    Button(id: card_sign_in, label: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, icon: "person.crop.circle", prominence: prominent, shape: capsule, height: 40) => app.sign_in()
+                    if window.tv {
+                        // A capsule's text stays at a phone's size on a TV, and the
+                        // system's prominent button loses its text in the focus's white.
+                        Button(id: tv_card_sign_in, label: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, variant: row) {
+                            Stack(variant: tag) {
+                                Row(gap: 14, padding_x: 32, padding_y: 14, align: center) {
+                                    Label(title: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, icon: "person.crop.circle", display: icon, font_size: 32)
+                                    Text(content: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, bold: true)
+                                }
+                            }
+                        } => app.sign_in()
+                    } else {
+                        Button(id: card_sign_in, label: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, icon: "person.crop.circle", prominence: prominent, shape: capsule, height: 40) => app.sign_in()
+                    }
                 }
                 Spacer
             }
@@ -5459,6 +5472,18 @@ pub fn settings_account_entry(app: enji::Client) -> impl View {
                     }
                 }
             } => app.open_account()
+        } else if window.tv {
+            // The remote only moves straight ahead: a button at the far end of
+            // the row is out of its way, so the whole row is the button.
+            Button(id: tv_settings_sign_in, label: tr! { "zh-Hans" => "扫码登录", "en" => "Sign In" }, variant: row, width: fill) {
+                Row(gap: 20, padding_x: 40, padding_y: 16, align: center) {
+                    Image(source: "assets/mark.png", width: 52, height: 52, label: tr! { "zh-Hans" => "Enji Music", "en" => "Enji Music" })
+                    Text(content: tr! { "zh-Hans" => "未登录", "en" => "Not Signed In" }, style: headline)
+                    Spacer
+                    Label(title: tr! { "zh-Hans" => "扫码登录", "en" => "Sign In" }, icon: "qrcode", display: icon, font_size: 32)
+                    Text(content: tr! { "zh-Hans" => "扫码登录", "en" => "Sign In" })
+                }
+            } => app.sign_in()
         } else {
             Row(gap: 14, padding: 16, align: center) {
                 Image(source: "assets/mark.png", width: 44, height: 44, label: tr! { "zh-Hans" => "Enji Music", "en" => "Enji Music" })
