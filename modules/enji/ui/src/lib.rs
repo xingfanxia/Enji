@@ -5189,152 +5189,243 @@ pub fn settings_page(app: enji::Client, #[session] draft: MainDraft) -> impl Vie
                                 settings_account_entry(app: app)
                             }
                         }
-                        Stack(variant: card) {
-                            Column(gap: 0) {
-                                NavLink(id: settings_playback, route: SettingsRoute::Playback) {
-                                    Row(gap: 12, align: center) {
-                                        Column(width: 22, align: center) {
-                                            Stack(variant: quiet) {
-                                                Label(title: tr! { "zh-Hans" => "播放与音频", "en" => "Playback & Audio" }, icon: "headphones", display: icon, font_size: 15)
-                                            }
-                                        }
-                                        Text(content: tr! { "zh-Hans" => "播放与音频", "en" => "Playback & Audio" })
-                                    }
-                                }
-                                Column(padding_x: 16) { Divider }
-                                NavLink(id: settings_lyrics, route: SettingsRoute::Lyrics) {
-                                    Row(gap: 12, align: center) {
-                                        Column(width: 22, align: center) {
-                                            Stack(variant: quiet) {
-                                                Label(title: tr! { "zh-Hans" => "歌词", "en" => "Lyrics" }, icon: "quote.bubble", display: icon, font_size: 15)
-                                            }
-                                        }
-                                        Text(content: tr! { "zh-Hans" => "歌词", "en" => "Lyrics" })
-                                    }
-                                }
-                                if app.desktop_lyrics_supported || app.desktop_style_supported {
-                                    Column(padding_x: 16) { Divider }
-                                    NavLink(id: settings_desktop_lyrics, route: SettingsRoute::DesktopLyrics) {
-                                        Row(gap: 12, align: center) {
-                                            Column(width: 22, align: center) {
+                        if window.tv {
+                            // A link here is the system's own button on a TV, as wide as what it
+                            // holds and in the accent: a spacer gives it the whole row, and the
+                            // text's colour keeps it from reading as a red pill.
+                            Column(gap: 28, tint: text.primary) {
+                                Column(gap: 12) {
+                                    NavLink(id: tv_settings_playback, route: SettingsRoute::Playback) {
+                                        Row(gap: 16, align: center) {
+                                            Column(width: 44, align: center) {
                                                 Stack(variant: quiet) {
-                                                    Label(title: tr! { "zh-Hans" => "桌面歌词", "en" => "Desktop Lyrics" }, icon: "captions.bubble", display: icon, font_size: 15)
+                                                    Label(title: tr! { "zh-Hans" => "播放与音频", "en" => "Playback & Audio" }, icon: "headphones", display: icon, font_size: 28)
                                                 }
                                             }
-                                            Text(content: tr! { "zh-Hans" => "桌面歌词", "en" => "Desktop Lyrics" })
+                                            Text(content: tr! { "zh-Hans" => "播放与音频", "en" => "Playback & Audio" })
+                                            Spacer
                                         }
                                     }
-                                }
-                                if !window.tv {
-                                    Column(padding_x: 16) { Divider }
-                                    NavLink(id: settings_local_music, route: SettingsRoute::LocalMusic) {
-                                        Row(gap: 12, align: center) {
-                                            Column(width: 22, align: center) {
+                                    NavLink(id: tv_settings_lyrics, route: SettingsRoute::Lyrics) {
+                                        Row(gap: 16, align: center) {
+                                            Column(width: 44, align: center) {
                                                 Stack(variant: quiet) {
-                                                    Label(title: tr! { "zh-Hans" => "本地音乐", "en" => "Local Music" }, icon: "folder", display: icon, font_size: 15)
+                                                    Label(title: tr! { "zh-Hans" => "歌词", "en" => "Lyrics" }, icon: "quote.bubble", display: icon, font_size: 28)
                                                 }
                                             }
-                                            Text(content: tr! { "zh-Hans" => "本地音乐", "en" => "Local Music" })
+                                            Text(content: tr! { "zh-Hans" => "歌词", "en" => "Lyrics" })
+                                            Spacer
                                         }
                                     }
-                                }
-                                Column(padding_x: 16) { Divider }
-                                NavLink(id: settings_appearance, route: SettingsRoute::Appearance) {
-                                    Row(gap: 12, align: center) {
-                                        Column(width: 22, align: center) {
-                                            Stack(variant: quiet) {
-                                                Label(title: tr! { "zh-Hans" => "外观与语言", "en" => "Appearance & Language" }, icon: "paintpalette", display: icon, font_size: 15)
-                                            }
-                                        }
-                                        Text(content: tr! { "zh-Hans" => "外观与语言", "en" => "Appearance & Language" })
-                                    }
-                                }
-                                if app.fonts_available && !window.tv {
-                                    Column(padding_x: 16) { Divider }
-                                    NavLink(id: settings_fonts, route: SettingsRoute::Fonts) {
-                                        Row(gap: 12, align: center) {
-                                            Column(width: 22, align: center) {
+                                    NavLink(id: tv_settings_appearance, route: SettingsRoute::Appearance) {
+                                        Row(gap: 16, align: center) {
+                                            Column(width: 44, align: center) {
                                                 Stack(variant: quiet) {
-                                                    Label(title: tr! { "zh-Hans" => "字体", "en" => "Fonts" }, icon: "textformat", display: icon, font_size: 15)
+                                                    Label(title: tr! { "zh-Hans" => "外观与语言", "en" => "Appearance & Language" }, icon: "paintpalette", display: icon, font_size: 28)
                                                 }
                                             }
-                                            Text(content: tr! { "zh-Hans" => "字体", "en" => "Fonts" })
+                                            Text(content: tr! { "zh-Hans" => "外观与语言", "en" => "Appearance & Language" })
+                                            Spacer
                                         }
                                     }
                                 }
-                                if app.mini_window_supported {
-                                    Column(padding_x: 16) { Divider }
-                                    NavLink(id: settings_mini_window, route: SettingsRoute::MiniWindow) {
-                                        Row(gap: 12, align: center) {
-                                            Column(width: 22, align: center) {
+                                Column(gap: 12) {
+                                    NavLink(id: tv_settings_features, route: SettingsRoute::Features) {
+                                        Row(gap: 16, align: center) {
+                                            Column(width: 44, align: center) {
                                                 Stack(variant: quiet) {
-                                                    Label(title: tr! { "zh-Hans" => "Mini 窗口", "en" => "Mini Window" }, icon: "pip.enter", display: icon, font_size: 15)
+                                                    Label(title: tr! { "zh-Hans" => "可选功能", "en" => "Optional Features" }, icon: "switch.2", display: icon, font_size: 28)
                                                 }
                                             }
-                                            Text(content: tr! { "zh-Hans" => "Mini 窗口", "en" => "Mini Window" })
+                                            Text(content: tr! { "zh-Hans" => "可选功能", "en" => "Optional Features" })
+                                            Spacer
                                         }
                                     }
-                                }
-                                if window.keyboard && !window.tv {
-                                    Column(padding_x: 16) { Divider }
-                                    NavLink(id: settings_keys, route: SettingsRoute::Keys) {
-                                        Row(gap: 12, align: center) {
-                                            Column(width: 22, align: center) {
+                                    NavLink(id: tv_settings_plugins, route: SettingsRoute::Plugins) {
+                                        Row(gap: 16, align: center) {
+                                            Column(width: 44, align: center) {
                                                 Stack(variant: quiet) {
-                                                    Label(title: tr! { "zh-Hans" => "快捷键", "en" => "Keyboard Shortcuts" }, icon: "keyboard", display: icon, font_size: 15)
+                                                    Label(title: tr! { "zh-Hans" => "插件", "en" => "Plugins" }, icon: "puzzlepiece.extension", display: icon, font_size: 28)
                                                 }
                                             }
-                                            Text(content: tr! { "zh-Hans" => "快捷键", "en" => "Keyboard Shortcuts" })
+                                            Text(content: tr! { "zh-Hans" => "插件", "en" => "Plugins" })
+                                            Spacer
+                                        }
+                                    }
+                                    if app.web_ui_available {
+                                        NavLink(id: tv_settings_web_ui, route: SettingsRoute::WebUi) {
+                                            Row(gap: 16, align: center) {
+                                                Column(width: 44, align: center) {
+                                                    Stack(variant: quiet) {
+                                                        Label(title: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" }, icon: "globe", display: icon, font_size: 28)
+                                                    }
+                                                }
+                                                Text(content: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" })
+                                                Spacer
+                                            }
+                                        }
+                                    }
+                                    NavLink(id: tv_settings_runtime_logs, route: SettingsRoute::RuntimeLogs) {
+                                        Row(gap: 16, align: center) {
+                                            Column(width: 44, align: center) {
+                                                Stack(variant: quiet) {
+                                                    Label(title: tr! { "zh-Hans" => "运行日志", "en" => "Runtime Logs" }, icon: "list.bullet.rectangle", display: icon, font_size: 28)
+                                                }
+                                            }
+                                            Text(content: tr! { "zh-Hans" => "运行日志", "en" => "Runtime Logs" })
+                                            Spacer
                                         }
                                     }
                                 }
                             }
-                        }
-                        Stack(variant: card) {
-                            Column(gap: 0) {
-                                NavLink(id: settings_features, route: SettingsRoute::Features) {
-                                    Row(gap: 12, align: center) {
-                                        Column(width: 22, align: center) {
-                                            Stack(variant: quiet) {
-                                                Label(title: tr! { "zh-Hans" => "可选功能", "en" => "Optional Features" }, icon: "switch.2", display: icon, font_size: 15)
-                                            }
-                                        }
-                                        Text(content: tr! { "zh-Hans" => "可选功能", "en" => "Optional Features" })
-                                    }
-                                }
-                                Column(padding_x: 16) { Divider }
-                                NavLink(id: settings_plugins, route: SettingsRoute::Plugins) {
-                                    Row(gap: 12, align: center) {
-                                        Column(width: 22, align: center) {
-                                            Stack(variant: quiet) {
-                                                Label(title: tr! { "zh-Hans" => "插件", "en" => "Plugins" }, icon: "puzzlepiece.extension", display: icon, font_size: 15)
-                                            }
-                                        }
-                                        Text(content: tr! { "zh-Hans" => "插件", "en" => "Plugins" })
-                                    }
-                                }
-                                if app.web_ui_available {
-                                    Column(padding_x: 16) { Divider }
-                                    NavLink(id: settings_web_ui, route: SettingsRoute::WebUi) {
+                        } else {
+                            Stack(variant: card) {
+                                Column(gap: 0) {
+                                    NavLink(id: settings_playback, route: SettingsRoute::Playback) {
                                         Row(gap: 12, align: center) {
                                             Column(width: 22, align: center) {
                                                 Stack(variant: quiet) {
-                                                    Label(title: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" }, icon: "globe", display: icon, font_size: 15)
+                                                    Label(title: tr! { "zh-Hans" => "播放与音频", "en" => "Playback & Audio" }, icon: "headphones", display: icon, font_size: 15)
                                                 }
                                             }
-                                            Text(content: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" })
+                                            Text(content: tr! { "zh-Hans" => "播放与音频", "en" => "Playback & Audio" })
+                                        }
+                                    }
+                                    Column(padding_x: 16) { Divider }
+                                    NavLink(id: settings_lyrics, route: SettingsRoute::Lyrics) {
+                                        Row(gap: 12, align: center) {
+                                            Column(width: 22, align: center) {
+                                                Stack(variant: quiet) {
+                                                    Label(title: tr! { "zh-Hans" => "歌词", "en" => "Lyrics" }, icon: "quote.bubble", display: icon, font_size: 15)
+                                                }
+                                            }
+                                            Text(content: tr! { "zh-Hans" => "歌词", "en" => "Lyrics" })
+                                        }
+                                    }
+                                    if app.desktop_lyrics_supported || app.desktop_style_supported {
+                                        Column(padding_x: 16) { Divider }
+                                        NavLink(id: settings_desktop_lyrics, route: SettingsRoute::DesktopLyrics) {
+                                            Row(gap: 12, align: center) {
+                                                Column(width: 22, align: center) {
+                                                    Stack(variant: quiet) {
+                                                        Label(title: tr! { "zh-Hans" => "桌面歌词", "en" => "Desktop Lyrics" }, icon: "captions.bubble", display: icon, font_size: 15)
+                                                    }
+                                                }
+                                                Text(content: tr! { "zh-Hans" => "桌面歌词", "en" => "Desktop Lyrics" })
+                                            }
+                                        }
+                                    }
+                                    if !window.tv {
+                                        Column(padding_x: 16) { Divider }
+                                        NavLink(id: settings_local_music, route: SettingsRoute::LocalMusic) {
+                                            Row(gap: 12, align: center) {
+                                                Column(width: 22, align: center) {
+                                                    Stack(variant: quiet) {
+                                                        Label(title: tr! { "zh-Hans" => "本地音乐", "en" => "Local Music" }, icon: "folder", display: icon, font_size: 15)
+                                                    }
+                                                }
+                                                Text(content: tr! { "zh-Hans" => "本地音乐", "en" => "Local Music" })
+                                            }
+                                        }
+                                    }
+                                    Column(padding_x: 16) { Divider }
+                                    NavLink(id: settings_appearance, route: SettingsRoute::Appearance) {
+                                        Row(gap: 12, align: center) {
+                                            Column(width: 22, align: center) {
+                                                Stack(variant: quiet) {
+                                                    Label(title: tr! { "zh-Hans" => "外观与语言", "en" => "Appearance & Language" }, icon: "paintpalette", display: icon, font_size: 15)
+                                                }
+                                            }
+                                            Text(content: tr! { "zh-Hans" => "外观与语言", "en" => "Appearance & Language" })
+                                        }
+                                    }
+                                    if app.fonts_available && !window.tv {
+                                        Column(padding_x: 16) { Divider }
+                                        NavLink(id: settings_fonts, route: SettingsRoute::Fonts) {
+                                            Row(gap: 12, align: center) {
+                                                Column(width: 22, align: center) {
+                                                    Stack(variant: quiet) {
+                                                        Label(title: tr! { "zh-Hans" => "字体", "en" => "Fonts" }, icon: "textformat", display: icon, font_size: 15)
+                                                    }
+                                                }
+                                                Text(content: tr! { "zh-Hans" => "字体", "en" => "Fonts" })
+                                            }
+                                        }
+                                    }
+                                    if app.mini_window_supported {
+                                        Column(padding_x: 16) { Divider }
+                                        NavLink(id: settings_mini_window, route: SettingsRoute::MiniWindow) {
+                                            Row(gap: 12, align: center) {
+                                                Column(width: 22, align: center) {
+                                                    Stack(variant: quiet) {
+                                                        Label(title: tr! { "zh-Hans" => "Mini 窗口", "en" => "Mini Window" }, icon: "pip.enter", display: icon, font_size: 15)
+                                                    }
+                                                }
+                                                Text(content: tr! { "zh-Hans" => "Mini 窗口", "en" => "Mini Window" })
+                                            }
+                                        }
+                                    }
+                                    if window.keyboard && !window.tv {
+                                        Column(padding_x: 16) { Divider }
+                                        NavLink(id: settings_keys, route: SettingsRoute::Keys) {
+                                            Row(gap: 12, align: center) {
+                                                Column(width: 22, align: center) {
+                                                    Stack(variant: quiet) {
+                                                        Label(title: tr! { "zh-Hans" => "快捷键", "en" => "Keyboard Shortcuts" }, icon: "keyboard", display: icon, font_size: 15)
+                                                    }
+                                                }
+                                                Text(content: tr! { "zh-Hans" => "快捷键", "en" => "Keyboard Shortcuts" })
+                                            }
                                         }
                                     }
                                 }
-                                Column(padding_x: 16) { Divider }
-                                NavLink(id: settings_runtime_logs, route: SettingsRoute::RuntimeLogs) {
-                                    Row(gap: 12, align: center) {
-                                        Column(width: 22, align: center) {
-                                            Stack(variant: quiet) {
-                                                Label(title: tr! { "zh-Hans" => "运行日志", "en" => "Runtime Logs" }, icon: "list.bullet.rectangle", display: icon, font_size: 15)
+                            }
+                            Stack(variant: card) {
+                                Column(gap: 0) {
+                                    NavLink(id: settings_features, route: SettingsRoute::Features) {
+                                        Row(gap: 12, align: center) {
+                                            Column(width: 22, align: center) {
+                                                Stack(variant: quiet) {
+                                                    Label(title: tr! { "zh-Hans" => "可选功能", "en" => "Optional Features" }, icon: "switch.2", display: icon, font_size: 15)
+                                                }
+                                            }
+                                            Text(content: tr! { "zh-Hans" => "可选功能", "en" => "Optional Features" })
+                                        }
+                                    }
+                                    Column(padding_x: 16) { Divider }
+                                    NavLink(id: settings_plugins, route: SettingsRoute::Plugins) {
+                                        Row(gap: 12, align: center) {
+                                            Column(width: 22, align: center) {
+                                                Stack(variant: quiet) {
+                                                    Label(title: tr! { "zh-Hans" => "插件", "en" => "Plugins" }, icon: "puzzlepiece.extension", display: icon, font_size: 15)
+                                                }
+                                            }
+                                            Text(content: tr! { "zh-Hans" => "插件", "en" => "Plugins" })
+                                        }
+                                    }
+                                    if app.web_ui_available {
+                                        Column(padding_x: 16) { Divider }
+                                        NavLink(id: settings_web_ui, route: SettingsRoute::WebUi) {
+                                            Row(gap: 12, align: center) {
+                                                Column(width: 22, align: center) {
+                                                    Stack(variant: quiet) {
+                                                        Label(title: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" }, icon: "globe", display: icon, font_size: 15)
+                                                    }
+                                                }
+                                                Text(content: tr! { "zh-Hans" => "网页控制", "en" => "WebUI" })
                                             }
                                         }
-                                        Text(content: tr! { "zh-Hans" => "运行日志", "en" => "Runtime Logs" })
+                                    }
+                                    Column(padding_x: 16) { Divider }
+                                    NavLink(id: settings_runtime_logs, route: SettingsRoute::RuntimeLogs) {
+                                        Row(gap: 12, align: center) {
+                                            Column(width: 22, align: center) {
+                                                Stack(variant: quiet) {
+                                                    Label(title: tr! { "zh-Hans" => "运行日志", "en" => "Runtime Logs" }, icon: "list.bullet.rectangle", display: icon, font_size: 15)
+                                                }
+                                            }
+                                            Text(content: tr! { "zh-Hans" => "运行日志", "en" => "Runtime Logs" })
+                                        }
                                     }
                                 }
                             }
