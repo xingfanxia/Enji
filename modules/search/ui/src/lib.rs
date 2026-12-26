@@ -262,11 +262,19 @@ pub fn search_home(search: search::Client) -> impl View {
                             Row(gap: 8, align: center) {
                                 Text(content: tr! { "zh-Hans" => "最近搜索", "en" => "Recent" }, style: title3, bold: true)
                                 Spacer
-                                IconButton(id: clear_recent, icon: "trash", font_size: 15, prominence: plain, label: tr! { "zh-Hans" => "清除最近搜索", "en" => "Clear Recent Searches" }) => search.clear_recent()
+                                if window.tv {
+                                    Button(id: tv_clear_recent, label: tr! { "zh-Hans" => "清除最近搜索", "en" => "Clear Recent Searches" }, icon: "trash", variant: tv_action) => search.clear_recent()
+                                } else {
+                                    IconButton(id: clear_recent, icon: "trash", font_size: 15, prominence: plain, label: tr! { "zh-Hans" => "清除最近搜索", "en" => "Clear Recent Searches" }) => search.clear_recent()
+                                }
                             }
                             Flow(gap: 8) {
                                 ForEach(items: search.recent, key: key) |word| {
-                                    Button(id: recent_word, label: word.word, shape: chip) => search.search(word.word)
+                                    if window.tv {
+                                        Button(id: tv_recent_word, label: word.word, variant: tv_action) => search.search(word.word)
+                                    } else {
+                                        Button(id: recent_word, label: word.word, shape: chip) => search.search(word.word)
+                                    }
                                 }
                             }
                         }

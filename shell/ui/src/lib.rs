@@ -136,6 +136,33 @@ style! {
     Stack.tv_wash {
         background: color(light: "#1C1C1E", dark: "#1C1C1E"),
     }
+    // A TV's button, as large as the text around it: a capsule's text stays
+    // at a phone's size there.
+    Button.tv_action {
+        corner: 16,
+        padding: 18,
+        background: fill.strong,
+        foreground: text.primary,
+        pressed: scale(0.97, press),
+        settle: snappy,
+    }
+    Button.tv_action_content {
+        corner: 16,
+        padding: 8,
+        background: fill.strong,
+        foreground: text.primary,
+        pressed: scale(0.97, press),
+        settle: snappy,
+    }
+    // The same on the QR code's white card, which stays white.
+    Button.tv_on_white {
+        corner: 16,
+        padding: 18,
+        background: accent,
+        foreground: on_accent,
+        pressed: scale(0.97, press),
+        settle: snappy,
+    }
     Stack.placeholder {
         background: fill.subtle,
         corner: 8,

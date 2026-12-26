@@ -76,14 +76,22 @@ pub fn home_page(app: enji::Client, recommend: recommend::Client) -> impl View {
                     greeting(app: app, recommend: recommend)
                     if app.login == Login::In {
                         Row {
-                            Button(id: play_fm, label: tr! { "zh-Hans" => "私人漫游", "en" => "Roaming" }, icon: "dot.radiowaves.left.and.right", shape: capsule, height: 36) => app.play_fm()
+                            if window.tv {
+                                Button(id: tv_play_fm, label: tr! { "zh-Hans" => "私人漫游", "en" => "Roaming" }, icon: "dot.radiowaves.left.and.right", variant: tv_action) => app.play_fm()
+                            } else {
+                                Button(id: play_fm, label: tr! { "zh-Hans" => "私人漫游", "en" => "Roaming" }, icon: "dot.radiowaves.left.and.right", shape: capsule, height: 36) => app.play_fm()
+                            }
                         }
                     }
                     if recommend.has_daily {
                         Row(gap: 12, align: center) {
                             Text(content: tr! { "zh-Hans" => "每日推荐", "en" => "Daily Mix" }, style: title2)
                             Spacer
-                            Button(id: play_daily, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 32) => app.play(Source::Daily, 0)
+                            if window.tv {
+                                Button(id: tv_play_daily, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", variant: tv_action) => app.play(Source::Daily, 0)
+                            } else {
+                                Button(id: play_daily, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 32) => app.play(Source::Daily, 0)
+                            }
                         }
                         Grid(min_width: 320, gap: 2) {
                             ForEach(items: recommend.daily, key: index) |song| {
@@ -115,11 +123,19 @@ pub fn watch_home_page(app: enji::Client, recommend: recommend::Client) -> impl 
                     Spacer
                 }
                 if app.login == Login::In {
-                    Button(id: play_fm, label: tr! { "zh-Hans" => "私人漫游", "en" => "Roaming" }, icon: "dot.radiowaves.left.and.right", prominence: prominent, width: fill) => app.play_fm()
+                    if window.tv {
+                        Button(id: tv_play_fm, label: tr! { "zh-Hans" => "私人漫游", "en" => "Roaming" }, icon: "dot.radiowaves.left.and.right", width: fill, variant: tv_action) => app.play_fm()
+                    } else {
+                        Button(id: play_fm, label: tr! { "zh-Hans" => "私人漫游", "en" => "Roaming" }, icon: "dot.radiowaves.left.and.right", prominence: prominent, width: fill) => app.play_fm()
+                    }
                 }
                 if recommend.has_daily {
                     Text(content: tr! { "zh-Hans" => "每日推荐", "en" => "Daily Mix" }, style: callout, bold: true)
-                    Button(id: play_daily, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, width: fill) => app.play(Source::Daily, 0)
+                    if window.tv {
+                        Button(id: tv_play_daily, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", width: fill, variant: tv_action) => app.play(Source::Daily, 0)
+                    } else {
+                        Button(id: play_daily, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, width: fill) => app.play(Source::Daily, 0)
+                    }
                     Column(gap: 2) {
                         ForEach(items: recommend.daily, key: index) |song| {
                             song_row(app: app, song: song, source: Source::Daily, full: false, removable: false)
@@ -142,7 +158,11 @@ pub fn watch_home_page(app: enji::Client, recommend: recommend::Client) -> impl 
 pub fn see_for_you(recommend: recommend::Client) -> impl View {
     ui! {
         if recommend.available {
-            Button(id: go_for_you, label: tr! { "zh-Hans" => "去看看推荐", "en" => "See For You" }, icon: "sparkles", shape: capsule, height: 40) => pages.home.show()
+            if window.tv {
+                Button(id: tv_go_for_you, label: tr! { "zh-Hans" => "去看看推荐", "en" => "See For You" }, icon: "sparkles", variant: tv_action) => pages.home.show()
+            } else {
+                Button(id: go_for_you, label: tr! { "zh-Hans" => "去看看推荐", "en" => "See For You" }, icon: "sparkles", shape: capsule, height: 40) => pages.home.show()
+            }
         }
     }
 }

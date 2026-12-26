@@ -236,7 +236,11 @@ pub fn sign_in_picture(app: enji::Client) -> impl View {
                                 } else {
                                     Text(content: tr! { "zh-Hans" => "二维码已失效", "en" => "The code has expired" }, style: headline)
                                 }
-                                Button(id: refresh_code, label: tr! { "zh-Hans" => "刷新", "en" => "Refresh" }, icon: "arrow.clockwise", prominence: prominent) => app.sign_in()
+                                if window.tv {
+                                    Button(id: tv_refresh_code, label: tr! { "zh-Hans" => "刷新", "en" => "Refresh" }, icon: "arrow.clockwise", default_focus: true, variant: tv_on_white) => app.sign_in()
+                                } else {
+                                    Button(id: refresh_code, label: tr! { "zh-Hans" => "刷新", "en" => "Refresh" }, icon: "arrow.clockwise", prominence: prominent) => app.sign_in()
+                                }
                             }
                         }
                     }
@@ -676,16 +680,7 @@ pub fn sign_in_card(app: enji::Client) -> impl View {
                         }
                     }
                     if window.tv {
-                        // A capsule's text stays at a phone's size on a TV, and the
-                        // system's prominent button loses its text in the focus's white.
-                        Button(id: tv_card_sign_in, label: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, variant: row) {
-                            Stack(variant: tag) {
-                                Row(gap: 14, padding_x: 32, padding_y: 14, align: center) {
-                                    Label(title: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, icon: "person.crop.circle", display: icon, font_size: 32)
-                                    Text(content: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, bold: true)
-                                }
-                            }
-                        } => app.sign_in()
+                        Button(id: tv_card_sign_in, label: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, icon: "person.crop.circle", variant: tv_action) => app.sign_in()
                     } else {
                         Button(id: card_sign_in, label: tr! { "zh-Hans" => "登录", "en" => "Sign In" }, icon: "person.crop.circle", prominence: prominent, shape: capsule, height: 40) => app.sign_in()
                     }
@@ -1681,11 +1676,15 @@ pub fn album_actions(app: enji::Client) -> impl View {
         } else {
             Row(gap: 10) {
                 if window.tv {
-                    Button(id: tv_play_album, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 36, enabled: !app.album_loading, default_focus: true) => app.play(Source::Album, 0)
+                    Button(id: tv_play_album, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", enabled: !app.album_loading, default_focus: true, variant: tv_action) => app.play(Source::Album, 0)
                 } else {
                     Button(id: play_album, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 36, enabled: !app.album_loading) => app.play(Source::Album, 0)
                 }
-                Button(id: shuffle_album, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", shape: capsule, height: 36, enabled: !app.album_loading) => app.shuffle(Source::Album)
+                if window.tv {
+                    Button(id: tv_shuffle_album, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", enabled: !app.album_loading, variant: tv_action) => app.shuffle(Source::Album)
+                } else {
+                    Button(id: shuffle_album, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", shape: capsule, height: 36, enabled: !app.album_loading) => app.shuffle(Source::Album)
+                }
             }
         }
     }
@@ -1796,11 +1795,15 @@ pub fn artist_actions(app: enji::Client) -> impl View {
         } else {
             Row(gap: 10) {
                 if window.tv {
-                    Button(id: tv_play_artist, label: tr! { "zh-Hans" => "播放热门歌曲", "en" => "Play Top Songs" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 36, enabled: !app.artist_loading, default_focus: true) => app.play(Source::Artist, 0)
+                    Button(id: tv_play_artist, label: tr! { "zh-Hans" => "播放热门歌曲", "en" => "Play Top Songs" }, icon: "play.fill", enabled: !app.artist_loading, default_focus: true, variant: tv_action) => app.play(Source::Artist, 0)
                 } else {
                     Button(id: play_artist, label: tr! { "zh-Hans" => "播放热门歌曲", "en" => "Play Top Songs" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 36, enabled: !app.artist_loading) => app.play(Source::Artist, 0)
                 }
-                Button(id: shuffle_artist, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", shape: capsule, height: 36, enabled: !app.artist_loading) => app.shuffle(Source::Artist)
+                if window.tv {
+                    Button(id: tv_shuffle_artist, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", enabled: !app.artist_loading, variant: tv_action) => app.shuffle(Source::Artist)
+                } else {
+                    Button(id: shuffle_artist, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", shape: capsule, height: 36, enabled: !app.artist_loading) => app.shuffle(Source::Artist)
+                }
             }
         }
     }
@@ -2136,12 +2139,20 @@ pub fn playlist_actions(app: enji::Client, list: enji::Playlist) -> impl View {
     ui! {
         Row(gap: 10, align: center) {
             if window.tv {
-                Button(id: tv_play_all, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 36, enabled: !app.opened_loading, default_focus: true) => app.play(Source::Playlist, 0)
+                Button(id: tv_play_all, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", enabled: !app.opened_loading, default_focus: true, variant: tv_action) => app.play(Source::Playlist, 0)
             } else {
                 Button(id: play_all, label: tr! { "zh-Hans" => "播放全部", "en" => "Play All" }, icon: "play.fill", prominence: prominent, shape: capsule, height: 36, enabled: !app.opened_loading) => app.play(Source::Playlist, 0)
             }
-            Button(id: shuffle_all, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", shape: capsule, height: 36, enabled: !app.opened_loading) => app.shuffle(Source::Playlist)
-            Picker(id: playlist_order, label: tr! { "zh-Hans" => "排序", "en" => "Sort By" }, label_hidden: true, selected: app.order, style: menu, shape: capsule, height: 36) => app.set_order(app.order)
+            if window.tv {
+                Button(id: tv_shuffle_all, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", enabled: !app.opened_loading, variant: tv_action) => app.shuffle(Source::Playlist)
+            } else {
+                Button(id: shuffle_all, label: tr! { "zh-Hans" => "随机播放", "en" => "Shuffle" }, icon: "shuffle", shape: capsule, height: 36, enabled: !app.opened_loading) => app.shuffle(Source::Playlist)
+            }
+            if window.tv {
+                Picker(id: tv_playlist_order, label: tr! { "zh-Hans" => "排序", "en" => "Sort By" }, label_hidden: true, selected: app.order, style: menu) => app.set_order(app.order)
+            } else {
+                Picker(id: playlist_order, label: tr! { "zh-Hans" => "排序", "en" => "Sort By" }, label_hidden: true, selected: app.order, style: menu, shape: capsule, height: 36) => app.set_order(app.order)
+            }
             reverse_order_button(app: app)
             if app.opened_has_current {
                 locate_current_button(app: app)
@@ -2222,7 +2233,10 @@ pub fn watch_playlist_actions(app: enji::Client) -> impl View {
 #[component]
 pub fn locate_current_button(app: enji::Client) -> impl View {
     ui! {
-        if app.opened_locating {
+        if window.tv {
+            // Never disabled, so the remote's focus stays on it.
+            Button(id: tv_locate_current, label: tr! { "zh-Hans" => "定位当前播放", "en" => "Locate Playing Song" }, icon: "scope", variant: tv_action) => app.locate_current_in_playlist()
+        } else if app.opened_locating {
             IconButton(id: locate_current_waiting, icon: "scope", height: 36, font_size: 15, prominence: prominent, enabled: false, label: tr! { "zh-Hans" => "正在定位当前播放", "en" => "Locating Playing Song" }) => app.locate_current_in_playlist()
         } else {
             IconButton(id: locate_current, icon: "scope", height: 36, font_size: 15, label: tr! { "zh-Hans" => "定位当前播放", "en" => "Locate Playing Song" }) => app.locate_current_in_playlist()
@@ -2240,7 +2254,18 @@ pub fn watch_locate_current_button(app: enji::Client) -> impl View {
 #[component]
 pub fn reverse_order_button(app: enji::Client) -> impl View {
     ui! {
-        if app.order_reversed {
+        if window.tv {
+            // One button for both, so the remote's focus stays on it.
+            Button(id: tv_reverse_order, label: tr! { "zh-Hans" => "倒序", "en" => "Reverse Order" }, variant: tv_action_content) {
+                Row(padding_x: 10) {
+                    if app.order_reversed {
+                        Label(title: tr! { "zh-Hans" => "取消倒序", "en" => "Normal Order" }, icon: "arrow.up.arrow.down")
+                    } else {
+                        Label(title: tr! { "zh-Hans" => "倒序", "en" => "Reverse Order" }, icon: "arrow.up.arrow.down")
+                    }
+                }
+            } => app.set_order_reversed(!app.order_reversed)
+        } else if app.order_reversed {
             IconButton(id: normal_order, icon: "arrow.up.arrow.down", height: 36, font_size: 15, prominence: prominent, label: tr! { "zh-Hans" => "取消倒序", "en" => "Normal Order" }) => app.set_order_reversed(false)
         } else {
             IconButton(id: reverse_order, icon: "arrow.up.arrow.down", height: 36, font_size: 15, label: tr! { "zh-Hans" => "倒序", "en" => "Reverse Order" }) => app.set_order_reversed(true)
@@ -5803,7 +5828,11 @@ pub fn plugins_settings(app: enji::Client, #[session] draft: MainDraft) -> impl 
                         if !window.tv && !window.watch {
                             Button(id: import_plugin, label: tr! { "zh-Hans" => "导入插件…", "en" => "Import Plugin…" }, icon: "plus", shape: capsule, pick: draft.plugin_file, files: ".enj") => app.import_plugin(draft.plugin_file)
                         }
-                        Button(id: refresh_plugin_market, label: tr! { "zh-Hans" => "刷新插件目录", "en" => "Refresh Catalog" }, icon: "arrow.clockwise", shape: capsule, enabled: !app.offers_loading) => app.load_offers()
+                        if window.tv {
+                            Button(id: tv_refresh_plugin_market, label: tr! { "zh-Hans" => "刷新插件目录", "en" => "Refresh Catalog" }, icon: "arrow.clockwise", enabled: !app.offers_loading, variant: tv_action) => app.load_offers()
+                        } else {
+                            Button(id: refresh_plugin_market, label: tr! { "zh-Hans" => "刷新插件目录", "en" => "Refresh Catalog" }, icon: "arrow.clockwise", shape: capsule, enabled: !app.offers_loading) => app.load_offers()
+                        }
                     }
                     if app.has_plugins {
                         Column(gap: 8) {
@@ -5860,9 +5889,17 @@ pub fn plugins_settings(app: enji::Client, #[session] draft: MainDraft) -> impl 
                                             if offer.installed && !offer.newer {
                                                 Text(content: tr! { "zh-Hans" => "已安装", "en" => "Installed" }, style: caption, emphasis: secondary)
                                             } else if offer.newer {
-                                                Button(id: update_plugin, label: tr! { "zh-Hans" => "更新", "en" => "Update" }, shape: capsule) => app.install_plugin(offer.id)
+                                                if window.tv {
+                                                    Button(id: tv_update_plugin, label: tr! { "zh-Hans" => "更新", "en" => "Update" }, variant: tv_action) => app.install_plugin(offer.id)
+                                                } else {
+                                                    Button(id: update_plugin, label: tr! { "zh-Hans" => "更新", "en" => "Update" }, shape: capsule) => app.install_plugin(offer.id)
+                                                }
                                             } else {
-                                                Button(id: install_plugin, label: tr! { "zh-Hans" => "安装", "en" => "Install" }, shape: capsule, prominence: prominent) => app.install_plugin(offer.id)
+                                                if window.tv {
+                                                    Button(id: tv_install_plugin, label: tr! { "zh-Hans" => "安装", "en" => "Install" }, variant: tv_action) => app.install_plugin(offer.id)
+                                                } else {
+                                                    Button(id: install_plugin, label: tr! { "zh-Hans" => "安装", "en" => "Install" }, shape: capsule, prominence: prominent) => app.install_plugin(offer.id)
+                                                }
                                             }
                                         }
                                         Column(padding_x: 16) { Divider }
@@ -6193,7 +6230,11 @@ pub fn playback_settings(app: enji::Client, #[session] draft: MainDraft) -> impl
                                     Column(width: 160) {
                                         TextInput(id: real_ip, label: tr! { "zh-Hans" => "国内 IP", "en" => "China IP" }, label_hidden: true, value: draft.real_ip, prompt: tr! { "zh-Hans" => "留空自动随机", "en" => "Blank for random" }) => app.set_real_ip(draft.real_ip)
                                     }
-                                    Button(id: apply_real_ip, label: tr! { "zh-Hans" => "应用", "en" => "Apply" }, shape: capsule) => app.set_real_ip(draft.real_ip)
+                                    if window.tv {
+                                        Button(id: tv_apply_real_ip, label: tr! { "zh-Hans" => "应用", "en" => "Apply" }, variant: tv_action) => app.set_real_ip(draft.real_ip)
+                                    } else {
+                                        Button(id: apply_real_ip, label: tr! { "zh-Hans" => "应用", "en" => "Apply" }, shape: capsule) => app.set_real_ip(draft.real_ip)
+                                    }
                                 }
                             }
                         }
@@ -6668,10 +6709,14 @@ pub fn web_ui_settings(app: enji::Client, #[session] draft: MainDraft) -> impl V
                                 }
                                 Text(content: tr! { "zh-Hans" => "端口", "en" => "Port" })
                                 Spacer
-                                Column(width: 100) {
+                                Column(width: if window.tv { 240 } else { 100 }) {
                                     TextInput(id: web_ui_port, label: tr! { "zh-Hans" => "端口", "en" => "Port" }, label_hidden: true, value: draft.web_ui_port, prompt: tr! { "zh-Hans" => "8787", "en" => "8787" }) => app.set_web_ui_port(draft.web_ui_port)
                                 }
-                                Button(id: apply_web_ui_port, label: tr! { "zh-Hans" => "应用", "en" => "Apply" }, shape: capsule) => app.set_web_ui_port(draft.web_ui_port)
+                                if window.tv {
+                                    Button(id: tv_apply_web_ui_port, label: tr! { "zh-Hans" => "应用", "en" => "Apply" }, variant: tv_action) => app.set_web_ui_port(draft.web_ui_port)
+                                } else {
+                                    Button(id: apply_web_ui_port, label: tr! { "zh-Hans" => "应用", "en" => "Apply" }, shape: capsule) => app.set_web_ui_port(draft.web_ui_port)
+                                }
                             }
                         }
                     }
@@ -6699,9 +6744,17 @@ pub fn web_ui_settings(app: enji::Client, #[session] draft: MainDraft) -> impl V
                                         }
                                         Spacer
                                         if app.web_ui_can_open {
-                                            Button(id: open_web_ui, label: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "arrow.up.right.square", shape: capsule, prominence: prominent) => app.open_web_ui()
+                                            if window.tv {
+                                                Button(id: tv_open_web_ui, label: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "arrow.up.right.square", variant: tv_action) => app.open_web_ui()
+                                            } else {
+                                                Button(id: open_web_ui, label: tr! { "zh-Hans" => "打开", "en" => "Open" }, icon: "arrow.up.right.square", shape: capsule, prominence: prominent) => app.open_web_ui()
+                                            }
                                         }
-                                        Button(id: copy_web_ui_local, label: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", shape: capsule) => app.copy_web_ui_url(app.web_ui_local_url)
+                                        if window.tv {
+                                            Button(id: tv_copy_web_ui_local, label: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", variant: tv_action) => app.copy_web_ui_url(app.web_ui_local_url)
+                                        } else {
+                                            Button(id: copy_web_ui_local, label: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", shape: capsule) => app.copy_web_ui_url(app.web_ui_local_url)
+                                        }
                                     }
                                     if app.web_ui_lan_url != "" {
                                         Column(padding_x: 16) { Divider }
@@ -6720,7 +6773,11 @@ pub fn web_ui_settings(app: enji::Client, #[session] draft: MainDraft) -> impl V
                                                 Text(content: app.web_ui_lan_url, style: caption, emphasis: secondary, lines: 1)
                                             }
                                             Spacer
-                                            Button(id: copy_web_ui_lan, label: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", shape: capsule) => app.copy_web_ui_url(app.web_ui_lan_url)
+                                            if window.tv {
+                                                Button(id: tv_copy_web_ui_lan, label: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", variant: tv_action) => app.copy_web_ui_url(app.web_ui_lan_url)
+                                            } else {
+                                                Button(id: copy_web_ui_lan, label: tr! { "zh-Hans" => "复制", "en" => "Copy" }, icon: "square.on.square", shape: capsule) => app.copy_web_ui_url(app.web_ui_lan_url)
+                                            }
                                         }
                                     }
                                 }
@@ -7110,13 +7167,17 @@ pub fn runtime_logs_settings(app: enji::Client, #[session] draft: MainDraft) -> 
                                 files: ".log .txt"
                             ) => app.export_runtime_logs(draft.log_export_path, app.runtime_log_level, draft.log_keyword, 500)
                         }
-                        Button(
-                            id: clear_runtime_logs,
-                            label: tr! { "zh-Hans" => "清空", "en" => "Clear" },
-                            icon: "trash",
-                            shape: capsule,
-                            role: destructive
-                        ) => app.clear_runtime_logs()
+                        if window.tv {
+                            Button(id: tv_clear_runtime_logs, label: tr! { "zh-Hans" => "清空", "en" => "Clear" }, icon: "trash", variant: tv_action) => app.clear_runtime_logs()
+                        } else {
+                            Button(
+                                id: clear_runtime_logs,
+                                label: tr! { "zh-Hans" => "清空", "en" => "Clear" },
+                                icon: "trash",
+                                shape: capsule,
+                                role: destructive
+                            ) => app.clear_runtime_logs()
+                        }
                     }
                     Row(gap: 12, align: center) {
                         Picker(
