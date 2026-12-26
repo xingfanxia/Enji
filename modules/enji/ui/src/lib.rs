@@ -1195,6 +1195,9 @@ pub fn account_hero(app: enji::Client) -> impl View {
                         Shape(kind: rect, fill: surface.canvas, opacity: 0.6)
                     }
                 }
+                if window.tv {
+                    Stack(variant: tv_wash, opacity: 0.6) { Spacer }
+                }
                 Column(gap: 10, padding_x: 24, align: center) {
                     Spacer
                     Image(source: app.avatar, width: 92, height: 92, fit: cover, corner: 46)
@@ -6430,21 +6433,21 @@ pub fn appearance_settings(app: enji::Client) -> impl View {
                 Text(content: tr! { "zh-Hans" => "外观与语言", "en" => "Appearance & Language" }, style: large_title)
                 Stack(variant: card) {
                     Column(gap: 0) {
-                        Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
-                            Column(width: if window.tv { 44 } else { 22 }, align: center) {
-                                Stack(variant: quiet) {
-                                    if window.tv {
-                                        Label(title: tr! { "zh-Hans" => "外观", "en" => "Appearance" }, icon: "paintpalette", display: icon, font_size: 28)
-                                    } else {
+                        // A TV is always dark: the rows the remote moves over
+                        // are drawn for a dark page there.
+                        if !window.tv {
+                            Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
+                                Column(width: 22, align: center) {
+                                    Stack(variant: quiet) {
                                         Label(title: tr! { "zh-Hans" => "外观", "en" => "Appearance" }, icon: "paintpalette", display: icon, font_size: 15)
                                     }
                                 }
+                                Text(content: tr! { "zh-Hans" => "外观", "en" => "Appearance" })
+                                Spacer
+                                Picker(id: appearance, label: tr! { "zh-Hans" => "外观", "en" => "Appearance" }, label_hidden: true, selected: app.appearance, style: segmented) => app.set_appearance(app.appearance)
                             }
-                            Text(content: tr! { "zh-Hans" => "外观", "en" => "Appearance" })
-                            Spacer
-                            Picker(id: appearance, label: tr! { "zh-Hans" => "外观", "en" => "Appearance" }, label_hidden: true, selected: app.appearance, style: segmented) => app.set_appearance(app.appearance)
+                            Column(padding_x: 16) { Divider }
                         }
-                        Column(padding_x: 16) { Divider }
                         Row(gap: 12, padding_x: 16, padding_y: 10, align: center) {
                             Column(width: if window.tv { 44 } else { 22 }, align: center) {
                                 Stack(variant: quiet) {

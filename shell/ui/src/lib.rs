@@ -6,7 +6,7 @@
 //! where the shell leaves room for them.
 
 use bern::prelude::*;
-use enji_protocol::enji::{self, CloseAction, Detail, Login, LowPowerMode};
+use enji_protocol::enji::{self, Appearance, CloseAction, Detail, Login, LowPowerMode};
 use enji_shell_protocol::shell;
 use enji_ui::*;
 
@@ -132,6 +132,10 @@ style! {
         background: fill.subtle,
         corner: 14,
     }
+    // Over a cover behind a TV's pages, whose text is always light.
+    Stack.tv_wash {
+        background: color(light: "#1C1C1E", dark: "#1C1C1E"),
+    }
     Stack.placeholder {
         background: fill.subtle,
         corner: 8,
@@ -252,7 +256,7 @@ pub fn app(
     windows: AppWindows,
 ) -> impl View {
     ui! {
-        WindowSet(handle: AppWindows, primary: main, accent: Accent::Enji, appearance: app.appearance, font_family: app.ui_font) {
+        WindowSet(handle: AppWindows, primary: main, accent: Accent::Enji, appearance: if window.tv { Appearance::Dark } else { app.appearance }, font_family: app.ui_font) {
             MenuBar {
                 CommandMenu(label: tr! { "zh-Hans" => "播放控制", "en" => "Controls" }) {
                     CommandItem(id: menu_toggle, label: tr! { "zh-Hans" => "播放 / 暂停", "en" => "Play / Pause" }, shortcut: app.keys.play_pause) => app.toggle()
@@ -398,8 +402,14 @@ pub fn main_window(
                             Shape(kind: rect, fill_from: song.cover)
                         }
                         Image(source: song.cover, fit: cover, blur: 90)
-                        Canvas(label: song.name) {
-                            Shape(kind: rect, fill: surface.canvas, opacity: 0.6)
+                        if window.tv {
+                            // A TV has no color for `surface.canvas`: on tvOS
+                            // it is clear and washes nothing.
+                            Stack(variant: tv_wash, opacity: 0.85) { Spacer }
+                        } else {
+                            Canvas(label: song.name) {
+                                Shape(kind: rect, fill: surface.canvas, opacity: 0.6)
+                            }
                         }
                     }
                 }
