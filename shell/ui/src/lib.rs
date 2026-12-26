@@ -146,20 +146,13 @@ style! {
         pressed: scale(0.97, press),
         settle: snappy,
     }
-    Button.tv_action_content {
-        corner: 16,
-        padding: 8,
-        background: fill.strong,
-        foreground: text.primary,
-        pressed: scale(0.97, press),
-        settle: snappy,
-    }
-    // The same on the QR code's white card, which stays white.
+    // The same on the QR code's white card, dark under the focus: white
+    // would not show there. A focused button is drawn as on a light page.
     Button.tv_on_white {
         corner: 16,
         padding: 18,
-        background: accent,
-        foreground: on_accent,
+        background: color(light: "#1C1C1E", dark: "#D1D1D6"),
+        foreground: color(light: "#FFFFFF", dark: "#1C1C1E"),
         pressed: scale(0.97, press),
         settle: snappy,
     }
@@ -424,6 +417,9 @@ pub fn main_window(
             if let Some(song) = app.current {
                 if app.backdrop && !(app.low_power == LowPowerMode::On || (app.low_power == LowPowerMode::Auto && window.low_ram)) && (!draft.now || window.tv || window.watch) && (!window.watch || nav.page == Page::Playing) {
                     Stack(under_bars: true) {
+                        if window.tv {
+                            Stack(variant: tv_wash) { Spacer }
+                        }
                         Canvas(label: song.name) {
                             Shape(kind: rect, fill: surface.canvas)
                             Shape(kind: rect, fill_from: song.cover)
