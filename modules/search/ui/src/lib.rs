@@ -275,7 +275,7 @@ pub fn search_home(search: search::Client) -> impl View {
                     if search.netease && (search.has_hot || search.loading) {
                         Column(gap: 8) {
                             Text(content: tr! { "zh-Hans" => "热搜榜", "en" => "Trending" }, style: title3, bold: true)
-                            Grid(min_width: 300, gap: 4, row_gap: 2, skeleton: search.loading && !search.has_hot, skeleton_count: 10) {
+                            Grid(min_width: if window.tv { 400 } else { 300 }, gap: 4, row_gap: 2, skeleton: search.loading && !search.has_hot, skeleton_count: 10) {
                                 ForEach(items: search.hot, key: key, stagger: 0.02) |word| {
                                     Button(id: hot_word, label: word.word, variant: row) {
                                         Row(gap: 12, padding_x: 10, padding_y: 9, align: center) {
