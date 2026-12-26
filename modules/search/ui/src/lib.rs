@@ -200,14 +200,22 @@ pub fn retry_search(search: search::Client) -> impl View {
             }
         } else if search.kind == SearchKind::Songs && search.has_local_results {
             Row(padding_x: 12, padding_y: 8) {
-                Button(id: retry_search_inline, label: tr! { "zh-Hans" => "重试在线搜索", "en" => "Retry Online Search" }) => search.retry()
+                if window.tv {
+                    Button(id: tv_retry_search_inline, label: tr! { "zh-Hans" => "重试在线搜索", "en" => "Retry Online Search" }, variant: tv_action) => search.retry()
+                } else {
+                    Button(id: retry_search_inline, label: tr! { "zh-Hans" => "重试在线搜索", "en" => "Retry Online Search" }) => search.retry()
+                }
                 Spacer
             }
         } else {
             Row {
                 Spacer
                 Column(padding_y: 96, align: center) {
-                    Button(id: retry_search, label: tr! { "zh-Hans" => "重试在线搜索", "en" => "Retry Online Search" }) => search.retry()
+                    if window.tv {
+                        Button(id: tv_retry_search, label: tr! { "zh-Hans" => "重试在线搜索", "en" => "Retry Online Search" }, variant: tv_action) => search.retry()
+                    } else {
+                        Button(id: retry_search, label: tr! { "zh-Hans" => "重试在线搜索", "en" => "Retry Online Search" }) => search.retry()
+                    }
                 }
                 Spacer
             }

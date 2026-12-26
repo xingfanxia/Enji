@@ -1579,7 +1579,11 @@ pub fn account_page(app: enji::Client, active: bool, #[session] draft: MainDraft
                                                 Label(title: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, icon: "plus", display: icon, font_size: 15)
                                             }
                                         }
-                                        Text(content: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, color: accent)
+                                        if window.tv {
+                                            Text(content: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" })
+                                        } else {
+                                            Text(content: tr! { "zh-Hans" => "添加账号", "en" => "Add Account" }, color: accent)
+                                        }
                                         Spacer
                                     }
                                 } => app.add_account()
@@ -1591,7 +1595,11 @@ pub fn account_page(app: enji::Client, active: bool, #[session] draft: MainDraft
                             Button(id: settings_sign_out, label: tr! { "zh-Hans" => "退出登录", "en" => "Sign Out" }, variant: row) {
                                 Row(padding_x: 16, padding_y: 13) {
                                     Spacer
-                                    Text(content: tr! { "zh-Hans" => "退出登录", "en" => "Sign Out" }, color: accent)
+                                    if window.tv {
+                                        Text(content: tr! { "zh-Hans" => "退出登录", "en" => "Sign Out" })
+                                    } else {
+                                        Text(content: tr! { "zh-Hans" => "退出登录", "en" => "Sign Out" }, color: accent)
+                                    }
                                     Spacer
                                 }
                             } => app.sign_out()
@@ -1706,7 +1714,11 @@ pub fn album_page(app: enji::Client, album: enji::Album, active: bool) -> impl V
 pub fn album_singer(app: enji::Client, album: enji::Album) -> impl View {
     ui! {
         if app.album_artist != "" {
-            Button(id: album_singer, label: app.album_artist, prominence: plain, enabled: album.artist_id > 0) => app.open_artist(album.artist_id)
+            if window.tv {
+                Button(id: tv_album_singer, label: app.album_artist, enabled: album.artist_id > 0, variant: tv_action) => app.open_artist(album.artist_id)
+            } else {
+                Button(id: album_singer, label: app.album_artist, prominence: plain, enabled: album.artist_id > 0) => app.open_artist(album.artist_id)
+            }
         }
     }
 }
@@ -4427,24 +4439,47 @@ pub fn together_sheet(app: enji::Client, #[session] draft: MainDraft) -> impl Vi
                         Text(content: tr! { "zh-Hans" => "把邀请链接发给对方，在网易云音乐里打开就能加入", "en" => "Send the link: it opens in NetEase Cloud Music" }, style: callout, emphasis: secondary)
                     }
                     Row(gap: 10) {
-                        Button(id: copy_together_link, label: tr! { "zh-Hans" => "复制邀请链接", "en" => "Copy Invite Link" }, icon: "link") => app.copy_together_link()
+                        if window.tv {
+                            Button(id: tv_copy_together_link, label: tr! { "zh-Hans" => "复制邀请链接", "en" => "Copy Invite Link" }, icon: "link", default_focus: true, variant: tv_action) => app.copy_together_link()
+                        } else {
+                            Button(id: copy_together_link, label: tr! { "zh-Hans" => "复制邀请链接", "en" => "Copy Invite Link" }, icon: "link") => app.copy_together_link()
+                        }
                         Spacer
-                        Button(id: leave_together, label: tr! { "zh-Hans" => "退出", "en" => "Leave" }, role: destructive) => app.leave_together()
+                        if window.tv {
+                            Button(id: tv_leave_together, label: tr! { "zh-Hans" => "退出", "en" => "Leave" }, role: destructive, variant: tv_action) => app.leave_together()
+                        } else {
+                            Button(id: leave_together, label: tr! { "zh-Hans" => "退出", "en" => "Leave" }, role: destructive) => app.leave_together()
+                        }
                     }
                 } else {
                     if window.tv {
-                        Button(id: tv_create_together, label: tr! { "zh-Hans" => "创建房间", "en" => "Start a Room" }, enabled: !app.together_busy, variant: tv_action) => app.create_together()
+                        Stack(opacity: if !app.together_busy { 1 } else { 0.4 }) {
+                            Button(id: tv_create_together, label: tr! { "zh-Hans" => "创建房间", "en" => "Start a Room" }, enabled: !app.together_busy, variant: tv_action) => app.create_together()
+                        }
                     } else {
                         Button(id: create_together, label: tr! { "zh-Hans" => "创建房间", "en" => "Start a Room" }, prominence: prominent, enabled: !app.together_busy) => app.create_together()
                     }
                     Row(gap: 10, align: center) {
                         TextInput(id: together_link, label: tr! { "zh-Hans" => "邀请链接", "en" => "Invite Link" }, label_hidden: true, value: draft.together_link, prompt: tr! { "zh-Hans" => "粘贴邀请链接", "en" => "Paste an invite link" })
-                        Button(id: join_together, label: tr! { "zh-Hans" => "加入", "en" => "Join" }, enabled: draft.together_link != "" && !app.together_busy, clears: draft.together_link) => app.join_together(draft.together_link)
+                        if window.tv {
+                            Stack(opacity: if draft.together_link != "" && !app.together_busy { 1 } else { 0.4 }) {
+                                Button(id: tv_join_together, label: tr! { "zh-Hans" => "加入", "en" => "Join" }, enabled: draft.together_link != "" && !app.together_busy, clears: draft.together_link, variant: tv_action) => app.join_together(draft.together_link)
+                            }
+                        } else {
+                            Button(id: join_together, label: tr! { "zh-Hans" => "加入", "en" => "Join" }, enabled: draft.together_link != "" && !app.together_busy, clears: draft.together_link) => app.join_together(draft.together_link)
+                        }
                     }
                 }
                 Row(gap: 10) {
-                    Spacer
-                    Button(id: close_together, label: tr! { "zh-Hans" => "完成", "en" => "Done" }) => app.close_together()
+                    // Under the link, where the remote finds the way up.
+                    if !window.tv {
+                        Spacer
+                    }
+                    if window.tv {
+                        Button(id: tv_close_together, label: tr! { "zh-Hans" => "完成", "en" => "Done" }, default_focus: true, variant: tv_action) => app.close_together()
+                    } else {
+                        Button(id: close_together, label: tr! { "zh-Hans" => "完成", "en" => "Done" }) => app.close_together()
+                    }
                 }
             }
             Shortcut(key: "escape") => app.close_together()
@@ -4617,7 +4652,11 @@ pub fn playlist_chooser(app: enji::Client, song: enji::Song) -> impl View {
                     }
                     Row {
                         Spacer
-                        Button(id: cancel_choosing, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_choosing()
+                        if window.tv {
+                            Button(id: tv_cancel_choosing, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, default_focus: true, variant: tv_action) => app.cancel_choosing()
+                        } else {
+                            Button(id: cancel_choosing, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_choosing()
+                        }
                     }
                 }
                 Shortcut(key: "escape") => app.cancel_choosing()
@@ -4703,9 +4742,17 @@ pub fn match_dialog(app: enji::Client, song: enji::Song, #[session] draft: MainD
                     }
                 }
                 Row(gap: 10) {
-                    Button(id: unmatch, label: tr! { "zh-Hans" => "都不是", "en" => "None of These" }, clears: draft.match_words) => app.unmatch()
+                    if window.tv {
+                        Button(id: tv_unmatch, label: tr! { "zh-Hans" => "都不是", "en" => "None of These" }, clears: draft.match_words, variant: tv_action) => app.unmatch()
+                    } else {
+                        Button(id: unmatch, label: tr! { "zh-Hans" => "都不是", "en" => "None of These" }, clears: draft.match_words) => app.unmatch()
+                    }
                     Spacer
-                    Button(id: cancel_matching, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, clears: draft.match_words) => app.cancel_matching()
+                    if window.tv {
+                        Button(id: tv_cancel_matching, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, clears: draft.match_words, default_focus: true, variant: tv_action) => app.cancel_matching()
+                    } else {
+                        Button(id: cancel_matching, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, clears: draft.match_words) => app.cancel_matching()
+                    }
                 }
             }
             Shortcut(key: "escape") => app.cancel_matching()
@@ -4725,9 +4772,15 @@ pub fn naming_dialog(app: enji::Client, #[session] draft: MainDraft) -> impl Vie
                     TextInput(id: new_name, label: tr! { "zh-Hans" => "歌单名称", "en" => "Name" }, label_hidden: true, value: draft.new_name, prompt: tr! { "zh-Hans" => "歌单名称", "en" => "Name" }, submit: clear) => app.create_playlist(draft.new_name)
                     Row(gap: 10) {
                         Spacer
-                        Button(id: cancel_naming, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_naming()
                         if window.tv {
-                            Button(id: tv_create_playlist, label: tr! { "zh-Hans" => "新建", "en" => "Create" }, enabled: draft.new_name != "", clears: draft.new_name, variant: tv_action) => app.create_playlist(draft.new_name)
+                            Button(id: tv_cancel_naming, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, default_focus: true, variant: tv_action) => app.cancel_naming()
+                        } else {
+                            Button(id: cancel_naming, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_naming()
+                        }
+                        if window.tv {
+                            Stack(opacity: if draft.new_name != "" { 1 } else { 0.4 }) {
+                                Button(id: tv_create_playlist, label: tr! { "zh-Hans" => "新建", "en" => "Create" }, enabled: draft.new_name != "", clears: draft.new_name, variant: tv_action) => app.create_playlist(draft.new_name)
+                            }
                         } else {
                             Button(id: create_playlist, label: tr! { "zh-Hans" => "新建", "en" => "Create" }, prominence: prominent, enabled: draft.new_name != "", clears: draft.new_name) => app.create_playlist(draft.new_name)
                         }
@@ -4904,7 +4957,11 @@ pub fn plugin_actions_dialog(app: enji::Client, song: enji::Song, player: bool, 
                         }
                     }
                 }
-                Button(id: close_plugin_actions, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, role: cancel) => app.close_plugin_actions(token)
+                if window.tv {
+                    Button(id: tv_close_plugin_actions, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, role: cancel, default_focus: true, variant: tv_action) => app.close_plugin_actions(token)
+                } else {
+                    Button(id: close_plugin_actions, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, role: cancel) => app.close_plugin_actions(token)
+                }
             }
             Shortcut(key: "escape") => app.close_plugin_actions(token)
         }
@@ -4981,16 +5038,27 @@ pub fn plugin_settings(app: enji::Client, plugin: enji::Plugin) -> impl View {
                 }
             }
             ForEach(items: plugin.choices, key: id) |setting| {
-                Column(gap: 6, padding_y: 6, align: leading) {
-                    Text(content: setting.label)
-                    Flow(gap: 6) {
-                        ForEach(items: setting.options, key: value) |option| {
-                            if window.tv {
+                if window.tv {
+                    // Under the switches, where the remote finds them.
+                    Row(gap: 16, padding_y: 6, align: top) {
+                        Text(content: setting.label)
+                        Spacer
+                        Column(gap: 10, align: trailing) {
+                            ForEach(items: setting.options, key: value) |option| {
                                 tv_plugin_option(app: app, plugin: plugin, setting: setting, option: option, mark: if option.value == setting.value { ChoiceMark::On } else { ChoiceMark::Off })
-                            } else if option.value == setting.value {
-                                Button(id: plugin_option_selected, label: tr! { "zh-Hans" => "{option}（已选）", "en" => "{option} (selected)"; option: option.value }, icon: "checkmark", shape: chip, prominence: prominent) => app.set_plugin_choice(plugin.id, setting.id, option.value)
-                            } else {
-                                Button(id: plugin_option, label: option.value, shape: chip) => app.set_plugin_choice(plugin.id, setting.id, option.value)
+                            }
+                        }
+                    }
+                } else {
+                    Column(gap: 6, padding_y: 6, align: leading) {
+                        Text(content: setting.label)
+                        Flow(gap: 6) {
+                            ForEach(items: setting.options, key: value) |option| {
+                                if option.value == setting.value {
+                                    Button(id: plugin_option_selected, label: tr! { "zh-Hans" => "{option}（已选）", "en" => "{option} (selected)"; option: option.value }, icon: "checkmark", shape: chip, prominence: prominent) => app.set_plugin_choice(plugin.id, setting.id, option.value)
+                                } else {
+                                    Button(id: plugin_option, label: option.value, shape: chip) => app.set_plugin_choice(plugin.id, setting.id, option.value)
+                                }
                             }
                         }
                     }
@@ -5102,7 +5170,7 @@ pub fn plugins_dialog(app: enji::Client, #[session] draft: MainDraft) -> impl Vi
                     }
                     Spacer
                     if window.tv {
-                        Button(id: tv_close_plugins, label: tr! { "zh-Hans" => "完成", "en" => "Done" }, variant: tv_action) => app.close_plugins()
+                        Button(id: tv_close_plugins, default_focus: true, label: tr! { "zh-Hans" => "完成", "en" => "Done" }, variant: tv_action) => app.close_plugins()
                     } else {
                         Button(id: close_plugins, label: tr! { "zh-Hans" => "完成", "en" => "Done" }, prominence: prominent) => app.close_plugins()
                     }
@@ -5128,7 +5196,11 @@ pub fn delete_dialog(app: enji::Client, list: enji::Playlist) -> impl View {
                     }
                     Row(gap: 10) {
                         Spacer
-                        Button(id: cancel_delete, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_delete()
+                        if window.tv {
+                            Button(id: tv_cancel_delete, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, default_focus: true, variant: tv_action) => app.cancel_delete()
+                        } else {
+                            Button(id: cancel_delete, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_delete()
+                        }
                         if window.tv {
                             Button(id: tv_confirm_delete, label: tr! { "zh-Hans" => "删除", "en" => "Delete" }, role: destructive, variant: tv_action) => app.confirm_delete()
                         } else {
@@ -5174,7 +5246,11 @@ pub fn delete_download_dialog(app: enji::Client) -> impl View {
                     }
                     Row(gap: 10) {
                         Spacer
-                        Button(id: cancel_delete_download, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_delete_download()
+                        if window.tv {
+                            Button(id: tv_cancel_delete_download, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }, default_focus: true, variant: tv_action) => app.cancel_delete_download()
+                        } else {
+                            Button(id: cancel_delete_download, label: tr! { "zh-Hans" => "取消", "en" => "Cancel" }) => app.cancel_delete_download()
+                        }
                         if window.tv {
                             Button(id: tv_confirm_delete_download, label: tr! { "zh-Hans" => "删除", "en" => "Delete" }, role: destructive, variant: tv_action) => app.confirm_delete_download()
                         } else {
@@ -5229,7 +5305,11 @@ pub fn update_dialog(app: enji::Client) -> impl View {
                     }
                     Row(gap: 10) {
                         Spacer
-                        Button(id: dismiss_update, label: tr! { "zh-Hans" => "稍后", "en" => "Later" }) => app.dismiss_update_modal()
+                        if window.tv {
+                            Button(id: tv_dismiss_update, label: tr! { "zh-Hans" => "稍后", "en" => "Later" }, default_focus: true, variant: tv_action) => app.dismiss_update_modal()
+                        } else {
+                            Button(id: dismiss_update, label: tr! { "zh-Hans" => "稍后", "en" => "Later" }) => app.dismiss_update_modal()
+                        }
                         if app.github_link_supported {
                             if window.tv {
                                 Button(id: tv_open_update_release, label: tr! { "zh-Hans" => "前往 GitHub 下载", "en" => "Download on GitHub" }, icon: "arrow.up.right.square", variant: tv_action) => app.open_update_release()

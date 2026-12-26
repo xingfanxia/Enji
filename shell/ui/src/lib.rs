@@ -626,16 +626,19 @@ pub fn tv_shell(
     #[session] nav: ShellDraft,
 ) -> impl View {
     ui! {
-        Tabs(id: tv_tabs, selection: nav.page, fallback: Page::Library) {
-            Pages(slot: main, all: true)
-            Tab(value: Page::Library, label: tr! { "zh-Hans" => "我的", "en" => "Mine" }, icon: "music.note.list") {
-                page_view(app: app, page: Page::Library, active: nav.page == Page::Library)
-            }
-            Tab(value: Page::Playing, label: tr! { "zh-Hans" => "正在播放", "en" => "Now Playing" }, icon: "play.fill") {
-                tv_now_playing(app: app)
-            }
-            Tab(value: Page::Settings, label: tr! { "zh-Hans" => "设置", "en" => "Settings" }, icon: "gearshape") {
-                page_view(app: app, page: Page::Settings, active: nav.page == Page::Settings)
+        // The remote stays in an open dialog.
+        Stack(enabled: !app.has_dialog) {
+            Tabs(id: tv_tabs, selection: nav.page, fallback: Page::Library) {
+                Pages(slot: main, all: true)
+                Tab(value: Page::Library, label: tr! { "zh-Hans" => "我的", "en" => "Mine" }, icon: "music.note.list") {
+                    page_view(app: app, page: Page::Library, active: nav.page == Page::Library)
+                }
+                Tab(value: Page::Playing, label: tr! { "zh-Hans" => "正在播放", "en" => "Now Playing" }, icon: "play.fill") {
+                    tv_now_playing(app: app)
+                }
+                Tab(value: Page::Settings, label: tr! { "zh-Hans" => "设置", "en" => "Settings" }, icon: "gearshape") {
+                    page_view(app: app, page: Page::Settings, active: nav.page == Page::Settings)
+                }
             }
         }
     }

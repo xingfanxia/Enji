@@ -607,6 +607,7 @@ fn state_from_settings(saved: &Value) -> State {
         has_gain_plugins: false,
         has_track_actions: false,
         has_player_actions: false,
+        has_dialog: false,
         plugin_action_song: None,
         plugin_action_player: false,
         plugin_action_token: 0,
@@ -847,7 +848,23 @@ fn sync_mini_lyric_text(s: &mut State) {
     }
 }
 
+/// Whether one of the dialogs the shell shows on a TV is open.
+fn dialog_open(s: &State) -> bool {
+    !matches!(s.login, Login::Out | Login::In)
+        || s.adding.is_some()
+        || s.naming
+        || s.plugins_open
+        || s.together_open
+        || s.deleting.is_some()
+        || s.delete_download_open
+        || s.update_modal_open
+        || s.matching.is_some()
+        || (s.plugin_action_song.is_some()
+            && if s.plugin_action_player { s.has_player_actions } else { s.has_track_actions })
+}
+
 fn sync_mini_scalars(s: &mut State) {
+    s.has_dialog = dialog_open(s);
     s.mini_height = MINI_BAR_HEIGHT
         + if s.mini_volume_open { MINI_VOLUME_HEIGHT } else { 0.0 }
         + if s.mini_playlist_open { MINI_PLAYLIST_HEIGHT } else { 0.0 };
@@ -9805,6 +9822,21 @@ mod tests {
         state.downloads.clear();
         super::downloads_changed(&mut state);
         assert!(!state.current_downloading && state.current_download == 0.0);
+    }
+
+    #[test]
+    fn a_tv_knows_when_a_dialog_is_open() {
+        let mut state = super::state_from_settings(&json!({}));
+        assert!(!super::dialog_open(&state));
+        state.naming = true;
+        assert!(super::dialog_open(&state));
+        state.naming = false;
+        state.login = super::Login::Waiting;
+        assert!(super::dialog_open(&state));
+        state.login = super::Login::In;
+        // A TV does not show this one, which would leave the remote nowhere.
+        state.profile_edit_open = true;
+        assert!(!super::dialog_open(&state));
     }
 
     #[test]

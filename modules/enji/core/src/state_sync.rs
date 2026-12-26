@@ -297,6 +297,7 @@ fn sync_fields(src: &State, dst: &mut State, check_vecs: bool, dirty: &mut Vec<u
         has_gain_plugins,
         has_track_actions,
         has_player_actions,
+        has_dialog,
         plugin_action_song,
         plugin_action_player,
         plugin_action_token,
@@ -615,6 +616,7 @@ fn sync_fields(src: &State, dst: &mut State, check_vecs: bool, dirty: &mut Vec<u
     sync_copy(has_gain_plugins, src.has_gain_plugins, F::HAS_GAIN_PLUGINS, dirty);
     sync_copy(has_track_actions, src.has_track_actions, F::HAS_TRACK_ACTIONS, dirty);
     sync_copy(has_player_actions, src.has_player_actions, F::HAS_PLAYER_ACTIONS, dirty);
+    sync_copy(has_dialog, src.has_dialog, F::HAS_DIALOG, dirty);
     sync_eq(plugin_action_song, &src.plugin_action_song, F::PLUGIN_ACTION_SONG, dirty);
     sync_copy(plugin_action_player, src.plugin_action_player, F::PLUGIN_ACTION_PLAYER, dirty);
     sync_copy(plugin_action_token, src.plugin_action_token, F::PLUGIN_ACTION_TOKEN, dirty);

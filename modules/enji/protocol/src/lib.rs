@@ -1080,6 +1080,8 @@ pub mod enji {
         pub has_gain_plugins: bool,
         pub has_track_actions: bool,
         pub has_player_actions: bool,
+        /// A dialog is over the pages: a TV keeps the remote out of them.
+        pub has_dialog: bool,
         /// The exact song for an open action chooser, not a place in a list.
         pub plugin_action_song: Option<Song>,
         /// True for actions declared for the player, false for track menus.
