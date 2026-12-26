@@ -141,7 +141,7 @@ pub fn sign_in(app: enji::Client) -> impl View {
         if window.watch {
             watch_sign_in(app: app)
         } else {
-            Modal(width: if window.tv { 720 } else if window.short { 640 } else { 380 }) {
+            Modal(width: if window.tv { 960 } else if window.short { 640 } else { 380 }) {
                 Stack(align: top_trailing) {
                     // On a phone on its side, the code beside the words.
                     if window.short && !window.tv {
@@ -152,6 +152,17 @@ pub fn sign_in(app: enji::Client) -> impl View {
                                 Text(content: tr! { "zh-Hans" => "登录网易云音乐", "en" => "Sign In to NetEase Cloud Music" }, style: title3, bold: true)
                                 sign_in_steps(app: app)
                             }
+                        }
+                    } else if window.tv {
+                        Row(padding_y: 40) {
+                            Spacer
+                            Column(gap: 24, align: center) {
+                                Image(source: "assets/mark.png", width: 48, height: 48, label: tr! { "zh-Hans" => "Enji Music", "en" => "Enji Music" })
+                                Text(content: tr! { "zh-Hans" => "登录网易云音乐", "en" => "Sign In to NetEase Cloud Music" }, style: title2, bold: true, lines: 1)
+                                sign_in_code(app: app)
+                                Button(id: tv_close_sign_in, label: tr! { "zh-Hans" => "关闭", "en" => "Close" }, default_focus: true, variant: tv_action) => app.cancel_sign_in()
+                            }
+                            Spacer
                         }
                     } else {
                         Row(padding_x: if window.compact { 20 } else { 32 }, padding_y: 32) {
@@ -164,8 +175,10 @@ pub fn sign_in(app: enji::Client) -> impl View {
                             Spacer
                         }
                     }
-                    Column(padding: 14) {
-                        IconButton(id: close_sign_in, icon: "xmark", prominence: plain, label: tr! { "zh-Hans" => "关闭", "en" => "Close" }) => app.cancel_sign_in()
+                    if !window.tv {
+                        Column(padding: 14) {
+                            IconButton(id: close_sign_in, icon: "xmark", prominence: plain, label: tr! { "zh-Hans" => "关闭", "en" => "Close" }) => app.cancel_sign_in()
+                        }
                     }
                     Shortcut(key: "escape") => app.cancel_sign_in()
                 }
@@ -212,12 +225,12 @@ pub fn sign_in_picture(app: enji::Client) -> impl View {
             Column(padding: if window.watch { 6 } else { 16 }) {
                 match app.login {
                     Login::Waiting => {
-                        Image(source: app.qr, width: if window.watch { 96 } else { 200 }, height: if window.watch { 96 } else { 200 }, label: tr! { "zh-Hans" => "登录二维码", "en" => "Sign-in code" }, appear: fade)
+                        Image(source: app.qr, width: if window.watch { 96 } else if window.tv { 420 } else { 200 }, height: if window.watch { 96 } else if window.tv { 420 } else { 200 }, label: tr! { "zh-Hans" => "登录二维码", "en" => "Sign-in code" }, appear: fade)
                     }
                     Login::Scanned => {
-                        Column(gap: if window.watch { 4 } else { 10 }, width: if window.watch { 96 } else { 200 }, height: if window.watch { 96 } else { 200 }, align: center, appear: pop) {
+                        Column(gap: if window.watch { 4 } else { 10 }, width: if window.watch { 96 } else if window.tv { 420 } else { 200 }, height: if window.watch { 96 } else if window.tv { 420 } else { 200 }, align: center, appear: pop) {
                             Spacer
-                            Image(source: app.scanner_avatar, width: if window.watch { 38 } else { 76 }, height: if window.watch { 38 } else { 76 }, fit: cover, corner: if window.watch { 19 } else { 38 })
+                            Image(source: app.scanner_avatar, width: if window.watch { 38 } else if window.tv { 140 } else { 76 }, height: if window.watch { 38 } else if window.tv { 140 } else { 76 }, fit: cover, corner: if window.watch { 19 } else if window.tv { 70 } else { 38 })
                             if window.watch {
                                 Text(content: app.scanner, style: caption, lines: 1)
                             } else {
@@ -229,7 +242,7 @@ pub fn sign_in_picture(app: enji::Client) -> impl View {
                     }
                     Login::Expired => {
                         if window.tv {
-                            Column(gap: 24, width: 200, height: 200, align: center) {
+                            Column(gap: 24, width: 420, height: 420, align: center) {
                                 Spacer
                                 Text(content: tr! { "zh-Hans" => "二维码已失效", "en" => "The code has expired" }, style: callout, bold: true)
                                 Button(id: tv_refresh_code, label: tr! { "zh-Hans" => "刷新", "en" => "Refresh" }, icon: "arrow.clockwise", default_focus: true, variant: tv_on_white) => app.sign_in()
@@ -237,7 +250,7 @@ pub fn sign_in_picture(app: enji::Client) -> impl View {
                             }
                         } else {
                             Stack {
-                                Image(source: app.qr, width: if window.watch { 96 } else { 200 }, height: if window.watch { 96 } else { 200 }, blur: 10)
+                                Image(source: app.qr, width: if window.watch { 96 } else if window.tv { 420 } else { 200 }, height: if window.watch { 96 } else if window.tv { 420 } else { 200 }, blur: 10)
                                 Column(gap: 8, align: center) {
                                     if window.watch {
                                         Text(content: tr! { "zh-Hans" => "二维码已失效", "en" => "The code has expired" }, style: caption)
@@ -250,7 +263,7 @@ pub fn sign_in_picture(app: enji::Client) -> impl View {
                         }
                     }
                     _ => {
-                        Column(width: if window.watch { 96 } else { 200 }, height: if window.watch { 96 } else { 200 }, align: center) {
+                        Column(width: if window.watch { 96 } else if window.tv { 420 } else { 200 }, height: if window.watch { 96 } else if window.tv { 420 } else { 200 }, align: center) {
                             Spacer
                             Progress(label: tr! { "zh-Hans" => "正在获取二维码", "en" => "Getting the code" })
                             Spacer
@@ -289,6 +302,12 @@ pub fn sign_in_steps(app: enji::Client) -> impl View {
                 }
             } else if window.watch {
                 Text(content: tr! { "zh-Hans" => "用手机网易云扫码", "en" => "Scan on your phone" }, style: caption, emphasis: secondary)
+            } else if window.tv {
+                    Row(gap: 56, align: center) {
+                        Label(title: tr! { "zh-Hans" => "打开 App", "en" => "Open the app" }, icon: "iphone", style: headline)
+                        Label(title: tr! { "zh-Hans" => "扫一扫", "en" => "Scan" }, icon: "qrcode.viewfinder", style: headline)
+                        Label(title: tr! { "zh-Hans" => "确认登录", "en" => "Confirm" }, icon: "checkmark.circle", style: headline)
+                    }
             } else {
                 // Across the sheet, so the way to close it stays in its corner.
                 Row(gap: 18, align: center) {
