@@ -12,3 +12,8 @@ bern.workspace = true
 enji-shell-protocol = { path = "../protocol" }
 enji-kit.workspace = true
 serde_json.workspace = true
+
+# The TV's tab bar, whose colors only UIKit sets.
+[target.'cfg(target_os = "tvos")'.dependencies]
+dispatch2 = "0.3"
+objc2 = "0.6"

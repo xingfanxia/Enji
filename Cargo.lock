@@ -1097,8 +1097,10 @@ name = "enji-shell"
 version = "0.7.6"
 dependencies = [
  "bern",
+ "dispatch2",
  "enji-kit",
  "enji-shell-protocol",
+ "objc2",
  "serde_json",
 ]
 

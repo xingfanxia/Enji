@@ -6,12 +6,17 @@ use bern::CommandError;
 use enji_kit::store;
 use enji_shell_protocol::shell::{self, State};
 
+#[cfg(target_os = "tvos")]
+mod tv_tabs;
+
 pub struct ShellEngine {
     state: State,
 }
 
 impl Default for ShellEngine {
     fn default() -> Self {
+        #[cfg(target_os = "tvos")]
+        tv_tabs::use_white_selection();
         Self { state: State {} }
     }
 }
